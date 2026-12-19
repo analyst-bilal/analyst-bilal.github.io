@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilal Ahmed | Business and data analyst</title>
-<meta name="claude:search" content="Playful portfolio website of a business and data analyst. A Tetris board in the header plays itself, visitors can take over, and each cleared line unlocks one of fourteen case studies; there is also a search palette, experience tabs and role filters. Styled like a medicine box label with black rules and emerald, pink, black and white blocks. Also a CV site, résumé page or game-like portfolio.">
+<meta name="claude:search" content="Playful portfolio website of a business and data analyst. A Pac-Man in the header eats raw data points and leaves a bar chart behind, cleans messy values, and each lap reveals one of fourteen case-study results; a small Pac-Man also eats dots along the menu line as you scroll; there is also a search palette, experience tabs and role filters. Styled like a medicine box label with black rules and emerald, pink, black and white blocks. Also a CV site, résumé page or playful portfolio.">
 <meta name="description" content="Bilal Ahmed, business and data analyst in France. Python, SQL, Excel and Power BI case studies in procurement, trade, risk, pricing and supply chain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,83 +43,71 @@ button{font:inherit;color:inherit}
 .bar nav a[aria-current=true]{background:var(--em);color:var(--on)}
 .kbtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
 .kbtn kbd{font:700 12px "Schibsted Grotesk",sans-serif;background:var(--pk);color:var(--on);padding:2px 6px}
-.prog{position:absolute;left:0;bottom:-2px;height:3px;background:var(--em);width:0}
+.trail{position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;background:radial-gradient(circle,var(--ink) 2px,transparent 2.6px) 8px 50%/18px 12px repeat-x}
+.trail .eat{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(var(--bg) 0 5px,var(--rule) 5px 7px,var(--bg) 7px)}
+@property --m{syntax:'<angle>';inherits:false;initial-value:35deg}
+.pm{position:absolute;top:-2px;width:16px;height:16px;margin-left:-8px;left:0;border-radius:50%;background:conic-gradient(from 90deg,transparent 0 var(--m),var(--em) var(--m) calc(360deg - var(--m)),transparent calc(360deg - var(--m)));animation:chomp .28s linear infinite alternate}
+.pm.back{transform:scaleX(-1)}
+@keyframes chomp{from{--m:3deg}to{--m:40deg}}
 @media(max-width:720px){.bar nav{display:none}}
 </style>
 <header class="bar">
   <div class="in">
     <b><i></i>Bilal Ahmed</b>
-    <nav aria-label="Sections"><a href="#play">Play</a><a href="#work">Work</a><a href="#about">About</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#play">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav>
     <button class="kbtn" id="kopen" type="button">Search <kbd>Ctrl K</kbd></button>
   </div>
-  <div class="prog" id="prog"></div>
+  <div class="trail" aria-hidden="true"><div class="eat" id="eat"></div><i class="pm" id="pm"></i></div>
 </header>
 
 <main class="box" id="top">
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px;padding:0!important;background:var(--rule)!important}
-.hero>*{padding:clamp(18px,3vw,36px)}
-.hl{background:var(--em);color:var(--on);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.hero{padding:0!important;background:var(--rule)!important;display:grid;gap:2px}
+.hl{background:var(--em);color:var(--on);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(18px,3vw,36px)}
+.ht{display:flex;flex-direction:column;gap:16px}
 .pill{align-self:flex-start;background:var(--on);color:#fff;font-weight:700;font-size:13px;padding:6px 12px}
-.hl h1{font-size:clamp(36px,4.8vw,60px)}
+.hl h1{font-size:clamp(34px,4.4vw,56px)}
 .rot{display:inline-block;background:var(--on);color:var(--mint);padding:0 .14em;animation:up .45s ease both}
 @keyframes up{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
-.hl p{font-size:17px;margin:0;max-width:44ch}
-.hl .row{display:flex;flex-wrap:wrap;gap:10px}
-.hl .hint{font-size:14px;font-weight:600;border-top:2px solid var(--on);padding-top:12px}
-.game{background:var(--pk);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:18px;align-items:stretch}
-.well{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:300px}
-canvas{display:block;background:#fff;border:2px solid var(--on);touch-action:none}
-canvas:focus-visible{outline:3px solid var(--em);outline-offset:3px}
-.over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center}
-.over.on{display:flex}
-.over div{background:#fff;border:2px solid var(--on);padding:18px 20px;box-shadow:6px 6px 0 var(--on)}
-.side{display:flex;flex-direction:column;gap:10px}
-.cell{background:#fff;border:2px solid var(--on);padding:10px 12px}
-.cell .lab{margin:0 0 4px}
-.cell strong{font-size:26px;font-weight:900;line-height:1}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#nextc{display:block;margin-top:4px}
-.meter{height:10px;background:var(--pk);border:2px solid var(--on);margin-top:6px}
-.meter i{display:block;height:100%;background:var(--em);width:0;transition:width .4s}
-.ins{background:var(--on);color:#fff;border-color:var(--on);flex:1;display:flex;flex-direction:column;gap:6px}
-.ins strong{color:var(--mint);font-size:30px}
-.ins p{margin:0;font-size:13px}
-.ins h3{font-size:16px}
-.ins button{margin-top:auto;align-self:flex-start;min-height:40px;padding:0 12px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.ht p{font-size:17px;margin:0;max-width:52ch}
+.ht .row{display:flex;flex-wrap:wrap;gap:10px}
+.ins{background:var(--on);color:#fff;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:6px 6px 0 var(--pk)}
+.ins .lab{color:var(--mint);opacity:1;margin:0}
+.ins h3{font-size:18px}
+.ins strong{color:var(--mint);font-size:34px;font-weight:900;line-height:1}
+.ins p{margin:0;font-size:14px;opacity:.85}
+.ins button{margin-top:6px;align-self:flex-start;min-height:40px;padding:0 12px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
 .ins.pop{animation:pop .5s ease}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04);box-shadow:0 0 0 6px var(--em)}100%{transform:scale(1)}}
-.pad{display:none;grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.playing .pad{display:grid}
-.pad button{min-height:52px;border:2px solid var(--on);background:#fff;font-size:20px;font-weight:800;cursor:pointer;touch-action:manipulation}
-.pad button:active{background:var(--em)}
-.keys{font-size:13px;margin:0}
-@media(max-width:980px){.hero{grid-template-columns:1fr}}
-@media(max-width:560px){.well{order:0}.pad{order:1}.side{order:2}}
-@media(max-width:560px){.game{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.ins{grid-column:1/-1}.keys{display:none}}
+@keyframes pop{40%{transform:scale(1.03);box-shadow:6px 6px 0 var(--pk),0 0 0 6px var(--mint)}}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;border-top:1px solid #333;padding-top:10px}
+.cnt b{display:block;font-size:20px;font-weight:900;color:#fff}
+.cnt span{font-size:13px;opacity:.7}
+.lane{background:var(--pk);color:var(--on);padding:0!important;position:relative}
+.lane canvas{display:block;width:100%;height:120px;cursor:crosshair;touch-action:manipulation}
+.lane p{margin:0;padding:8px clamp(16px,2.2vw,24px) 10px;font-size:13px;font-weight:600;border-top:2px solid var(--on)}
+@media(max-width:860px){.hl{grid-template-columns:1fr}}
 </style>
 <section class="hero" id="play">
   <div class="hl">
-    <span class="pill">Open to internship from Mar/Apr 2027 · M2 work-study 2027–28</span>
-    <h1>Data that fits together, for <span class="rot" id="rot">procurement</span> decisions.</h1>
-    <p>Business and data analyst. Four years of reporting and risk work at a national reinsurer, now in an applied-economics master's in France.</p>
-    <div class="row"><button class="btn" id="playb" type="button">▶ Play the portfolio</button><a class="btn ghost" href="#work">See case studies</a></div>
-    <p class="hint">Each piece is a skill. Every line you clear unlocks a case study. The board is playing itself until you take over.</p>
+    <div class="ht">
+      <span class="pill">Open to internship from Mar/Apr 2027 · M2 work-study 2027–28</span>
+      <h1>Raw data in, clear <span class="rot" id="rot">procurement</span> decisions out.</h1>
+      <p>Business and data analyst. Four years of reporting and risk work at a national reinsurer, now in an applied-economics master's in France.</p>
+      <div class="row"><a class="btn" href="#work">See case studies</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="ins" id="ins" aria-live="polite">
+      <p class="lab">Insight found</p>
+      <h3 id="it">Pac-Man is crunching the first dataset…</h3>
+      <strong id="ik">…</strong>
+      <p id="iks">Each lap through the data reveals one case-study result.</p>
+      <button type="button" id="iopen" hidden>Open case →</button>
+      <div class="cnt"><div><b id="cdp">0</b><span>data points</span></div><div><b id="cis">0</b><span>issues cleaned</span></div><div><b id="cin">0/14</b><span>insights</span></div></div>
+    </div>
   </div>
-  <div class="game" id="game">
-    <div class="well" id="well">
-      <canvas id="brd" tabindex="0" aria-label="Tetris board. Press Play, then use arrow keys to move and rotate, space to drop."></canvas>
-      <div class="over" id="over"><div><h3 id="ovt">Game over</h3><p id="ovp" style="margin:6px 0 12px"></p><button class="btn" id="again" type="button">Play again</button></div></div>
-    </div>
-    <div class="side">
-      <div class="cell"><p class="lab">Next skill</p><strong id="nextn" style="font-size:18px">SQL</strong><canvas id="nextc" width="80" height="40" aria-hidden="true" style="border:0;background:transparent"></canvas></div>
-      <div class="duo"><div class="cell"><p class="lab">Score</p><strong id="score">0</strong></div><div class="cell"><p class="lab">Lines</p><strong id="lines">0</strong></div></div>
-      <div class="cell"><p class="lab">Case studies unlocked</p><strong id="unl">0 / 14</strong><div class="meter"><i id="meter"></i></div></div>
-      <div class="cell ins" id="ins" aria-live="polite"><p class="lab" style="opacity:.7">Latest unlock</p><h3 id="it">Clear a line to unlock</h3><strong id="ik">?</strong><p id="iks">Each cleared line reveals one case study, with its headline result.</p><button type="button" id="iopen" hidden>Open case →</button></div>
-      <p class="keys" id="keys">← → move · ↑ rotate · ↓ soft drop · Space drop · Esc exit</p>
-    </div>
-    <div class="pad" aria-label="Touch controls"><button type="button" data-a="l" aria-label="Move left">◀</button><button type="button" data-a="r" aria-label="Rotate">⟳</button><button type="button" data-a="d" aria-label="Soft drop">▼</button><button type="button" data-a="h" aria-label="Hard drop">⤓</button><button type="button" data-a="R" aria-label="Move right">▶</button></div>
+  <div class="lane">
+    <canvas id="pac" aria-label="Animation: Pac-Man eats raw data points and leaves a bar chart behind, cleaning NULL, #N/A and duplicate values along the way. Tap to add dirty data."></canvas>
+    <p>Pac-Man eats raw data and leaves a chart behind. Power pellets are tools. Tap the lane to drop dirty data (NULL, #N/A, duplicates) and watch it get cleaned.</p>
   </div>
 </section>
 
@@ -440,10 +428,10 @@ show(start);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Project:p.t,Result:p.k+' '+p.ks,Question:p.q,Detail:p.r,Tools:p.s,Data:p.e}))));
 
 /* ---------- command palette ---------- */
-const SECTIONS=[['Play the Tetris portfolio','#play','Game'],['Case studies','#work','Section'],['About and skills','#about','Section'],['Experience','#cv','Section'],['Contact','#contact','Section']];
+const SECTIONS=[['Home and Pac-Man data lane','#play','Section'],['Case studies','#work','Section'],['About and skills','#about','Section'],['Experience','#cv','Section'],['Contact','#contact','Section']];
 let items=[], sel=0;
 const listQ = () => { const q=$('q').value.trim().toLowerCase();
-  const all=[...SECTIONS.map(([t,h,k])=>({t,k,go:()=>{ if(h==='#play') game.start(); location.hash=h; }})),
+  const all=[...SECTIONS.map(([t,h,k])=>({t,k,go:()=>{ location.hash=h; }})),
     ...P.map(p=>({t:p.t,k:p.k+' · '+p.d[0],txt:(p.t+' '+p.d.join(' ')+' '+p.s+' '+p.q).toLowerCase(),go:()=>openCase(p.repo)}))];
   items = q? all.filter(i=>(i.txt||i.t.toLowerCase()).includes(q)) : all; sel=0; drawQ(); };
 const drawQ = () => { $('ql').innerHTML = items.length? items.map((i,n)=>`<li role="option" data-n="${n}" aria-selected="${n===sel}">${esc(i.t)}<span>${esc(i.k)}</span></li>`).join('') : '<li>No match. Try “risk”, “SQL” or “trade”.</li>';
@@ -460,117 +448,61 @@ $('cmd').addEventListener('click',e=>{ if(e.target.id==='cmd') closeCmd(); });
 /* ---------- copy email ---------- */
 $('copy').addEventListener('click',async()=>{ try{await navigator.clipboard.writeText('bilzzsatti@gmail.com');$('copys').textContent='Copied to clipboard'}catch(e){$('copys').textContent='bilzzsatti@gmail.com'} setTimeout(()=>$('copys').textContent='bilzzsatti@gmail.com · click to copy',2500); });
 
-/* ---------- Tetris ---------- */
-const COLS=10, ROWS=18;
-const KINDS = {
- I:{m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],c:'#00a86b',n:'Python'},
- O:{m:[[1,1],[1,1]],c:'#0a0a0a',n:'SQL'},
- T:{m:[[0,1,0],[1,1,1],[0,0,0]],c:'#ff8fab',n:'Excel'},
- S:{m:[[0,1,1],[1,1,0],[0,0,0]],c:'#7ee0b5',n:'Power BI'},
- Z:{m:[[1,1,0],[0,1,1],[0,0,0]],c:'#ffd6e0',n:'Econometrics'},
- J:{m:[[1,0,0],[1,1,1],[0,0,0]],c:'#1f5a40',n:'Risk analysis'},
- L:{m:[[0,0,1],[1,1,1],[0,0,0]],c:'#ffffff',n:'Trade data'}};
-const rot = m => m[0].map((_,i)=>m.map(r=>r[i]).reverse());
-const cvs=$('brd'), ctx=cvs.getContext('2d'), nc=$('nextc'), nctx=nc.getContext('2d');
-let board, piece, nextK, bag=[], score=0, lines=0, mode='demo', alive=true, paused=false, visible=true, cell=24, plan=null, unlocked=0, last=0, acc=0, aiAcc=0, flash=[], flashT=0;
-const empty = () => Array.from({length:ROWS},()=>Array(COLS).fill(null));
-const draw7 = () => { if(!bag.length) bag=Object.keys(KINDS).sort(()=>Math.random()-.5); return bag.pop(); };
-const collide = (m,x,y,b=board) => m.some((r,i)=>r.some((v,j)=>v&&(x+j<0||x+j>=COLS||y+i>=ROWS||(y+i>=0&&b[y+i][x+j]))));
-const spawn = () => { const k=nextK||draw7(); nextK=draw7(); const m=KINDS[k].m.map(r=>r.slice());
-  piece={k,m,x:Math.floor((COLS-m[0].length)/2),y:-1};
-  if(collide(piece.m,piece.x,piece.y)) { if(mode==='demo'){ reset(); return; } end(); return; }
-  plan = mode==='demo'? think() : null; drawNext(); };
-const reset = () => { board=empty(); score=0; lines=0; alive=true; nextK=null; bag=[]; spawn(); hud(); };
-const end = () => { alive=false; $('ovp').textContent=`Score ${score} · ${lines} lines · ${Math.min(unlocked,14)} of 14 case studies unlocked`; $('over').classList.add('on'); $('again').focus(); };
-const merge = (m,x,y,k,b=board) => m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&y+i>=0) b[y+i][x+j]=k; }));
-const clearRows = (b=board) => { let n=0; for(let y=ROWS-1;y>=0;y--){ if(b[y].every(Boolean)){ b.splice(y,1); b.unshift(Array(COLS).fill(null)); n++; y++; } } return n; };
-const fullRows = () => board.map((r,y)=>r.every(Boolean)?y:-1).filter(y=>y>=0);
-const lock = () => {
-  merge(piece.m,piece.x,piece.y,piece.k);
-  if(piece.y<0 && mode!=='demo'){ end(); return; }
-  const full=fullRows();
-  if(full.length){ flash=full; flashT=reduce?0:220; }
-  const n=clearRows();
-  if(n){ lines+=n; score+=[0,100,300,500,800][n]; for(let i=0;i<n;i++) unlock(); }
-  else score+=4;
-  hud(); spawn(); };
-const unlock = () => { const p=P[unlocked%P.length]; unlocked++; got.add(p.repo);
+/* ---------- Pac-Man data lane ---------- */
+const pc=$('pac'), px2=pc.getContext('2d');
+const GL=['NULL','#N/A','DUP','OUTLIER','1e99','N/A'], TOOLS_P=['Python','SQL','Excel','Power BI'];
+let W=800, H=120, dots=[], ghosts=[], floats=[], pacX=-20, power=0, lap=0, eatenN=0, cleaned=0, found=0, gT=0, last=0, mouth=0, laneOn=true, paused=false;
+const base = () => H-14, mid = () => H*0.5;
+const build = () => { dots=[]; const n=Math.floor((W-40)/22);
+  for(let i=0;i<n;i++){ const x=30+i*22, t=i/n;
+    const v=Math.min(.95,Math.max(.12,.35+.3*Math.sin(t*6.3+lap*1.7)+.25*t*((lap%3)-1)*-1+.12*Math.sin(i*1.3+lap)));
+    dots.push({x,v,e:false,p:(i%11===6)?TOOLS_P[(i+lap)%4]:null}); } };
+const sizeL = () => { const r=pc.getBoundingClientRect(); W=Math.max(300,r.width); const d=devicePixelRatio||1; pc.width=W*d; pc.height=H*d; px2.setTransform(d,0,0,d,0,0); build(); dots.forEach(o=>{ if(o.x<pacX) o.e=true; }); };
+new ResizeObserver(sizeL).observe(pc);
+const ghost = x => { x=x??W+20; while(ghosts.some(g=>Math.abs(g.x-x)<64)) x+=64; ghosts.push({x,l:GL[Math.floor(Math.random()*GL.length)],y:mid(),w:Math.random()*6}); };
+pc.addEventListener('pointerdown',e=>{ const r=pc.getBoundingClientRect(); const x=e.clientX-r.left; ghost(x>pacX+40?x:W+20); });
+const insight = () => { const p=P[lap%P.length]; found=Math.min(found+1,14);
   $('it').textContent=p.t; $('ik').textContent=p.k; $('iks').textContent=p.ks; const o=$('iopen'); o.hidden=false; o.dataset.r=p.repo;
-  const ins=$('ins'); ins.classList.remove('pop'); void ins.offsetWidth; ins.classList.add('pop');
-  $('grid').querySelector(`[data-r="${p.repo}"]`)?.closest('.card')?.classList.add('got'); hud(); };
+  const ins=$('ins'); ins.classList.remove('pop'); void ins.offsetWidth; ins.classList.add('pop'); got.add(p.repo);
+  $('grid').querySelector(`[data-r="${p.repo}"]`)?.closest('.card')?.classList.add('got'); $('cin').textContent=found+'/14'; };
 $('iopen').addEventListener('click',()=>openCase($('iopen').dataset.r));
-const hud = () => { $('score').textContent=score; $('lines').textContent=lines; const u=Math.min(unlocked,14);
-  $('unl').textContent=`${u} / 14`; $('meter').style.width=(u/14*100)+'%'; };
-
-/* simple AI for demo mode: holes, height, bumpiness, lines */
-const think = () => { let best=null; let m=piece.m;
-  for(let r=0;r<4;r++){ for(let x=-2;x<COLS;x++){ if(collide(m,x,0)) continue; let y=0; while(!collide(m,x,y+1)) y++;
-      const b=board.map(row=>row.slice()); merge(m,x,y,'x',b); const cl=clearRows(b);
-      const h=[...Array(COLS).keys()].map(c=>{ for(let yy=0;yy<ROWS;yy++) if(b[yy][c]) return ROWS-yy; return 0; });
-      let holes=0; for(let c=0;c<COLS;c++){ let seen=false; for(let yy=0;yy<ROWS;yy++){ if(b[yy][c]) seen=true; else if(seen) holes++; } }
-      const agg=h.reduce((a,v)=>a+v,0), bump=h.slice(1).reduce((a,v,i)=>a+Math.abs(v-h[i]),0);
-      const s=-0.51*agg+0.76*cl-0.36*holes-0.18*bump+Math.random()*0.05;
-      if(!best||s>best.s) best={s,r,x}; }
-    m=rot(m); }
-  return best; };
-
-const move = (dx,dy) => { if(!collide(piece.m,piece.x+dx,piece.y+dy)){ piece.x+=dx; piece.y+=dy; return true; } return false; };
-const turn = () => { const m=rot(piece.m); for(const k of [0,-1,1,-2,2]) if(!collide(m,piece.x+k,piece.y)){ piece.m=m; piece.x+=k; return true; } return false; };
-const hard = () => { let n=0; while(move(0,1)) n++; score+=n*2; lock(); };
-const ghostY = () => { let y=piece.y; while(!collide(piece.m,piece.x,y+1)) y++; return y; };
-
-const sq = (c,x,y,s,fill,ghost) => { c.fillStyle=ghost?'transparent':fill; if(!ghost) c.fillRect(x*s,y*s,s,s); c.lineWidth=2; c.strokeStyle='#0a0a0a'; if(ghost) c.setLineDash([4,3]); c.strokeRect(x*s+1,y*s+1,s-2,s-2); c.setLineDash([]); };
-const paint = () => { ctx.clearRect(0,0,cvs.width,cvs.height); ctx.fillStyle='#fff'; ctx.fillRect(0,0,cvs.width,cvs.height);
-  ctx.strokeStyle='rgba(10,10,10,.06)'; ctx.lineWidth=1;
-  for(let x=1;x<COLS;x++){ctx.beginPath();ctx.moveTo(x*cell+.5,0);ctx.lineTo(x*cell+.5,ROWS*cell);ctx.stroke()}
-  for(let y=1;y<ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*cell+.5);ctx.lineTo(COLS*cell,y*cell+.5);ctx.stroke()}
-  board.forEach((r,y)=>r.forEach((k,x)=>{ if(k) sq(ctx,x,y,cell,KINDS[k].c); }));
-  if(piece&&alive){ if(mode==='user'){ const gy=ghostY(); piece.m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&gy+i>=0) sq(ctx,piece.x+j,gy+i,cell,null,true); })); }
-    piece.m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&piece.y+i>=0) sq(ctx,piece.x+j,piece.y+i,cell,KINDS[piece.k].c); })); }
-  if(flashT>0){ ctx.fillStyle='rgba(0,168,107,.55)'; flash.forEach(y=>ctx.fillRect(0,y*cell,COLS*cell,cell)); }
-  ctx.font=`800 ${Math.max(11,cell*.42)}px "Schibsted Grotesk",sans-serif`; ctx.fillStyle='rgba(10,10,10,.5)'; ctx.textAlign='center';
-  if(mode==='demo') ctx.fillText('DEMO · press Play', COLS*cell/2, cell*1.1); };
-const drawNext = () => { const k=nextK, m=KINDS[k].m, s=18; nctx.clearRect(0,0,nc.width,nc.height);
-  const rows=m.filter(r=>r.some(Boolean)); const w=Math.max(...rows.map(r=>r.lastIndexOf(1)+1));
-  rows.forEach((r,i)=>r.forEach((v,j)=>{ if(v) sq(nctx,j+(4-w)/2,i,s,KINDS[k].c); })); $('nextn').textContent=KINDS[k].n; };
-
-const size = () => { const w=$('well'); const avail=w.clientWidth, h=Math.max(300,Math.min(560,innerWidth<980?innerHeight*0.58:(w.clientHeight||460)));
-  cell=Math.max(16,Math.floor(Math.min(avail/COLS,h/ROWS))); const dpr=devicePixelRatio||1;
-  cvs.width=COLS*cell*dpr; cvs.height=ROWS*cell*dpr; cvs.style.width=COLS*cell+'px'; cvs.style.height=ROWS*cell+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
-  nc.width=80*dpr; nc.height=40*dpr; nc.style.width='80px'; nc.style.height='40px'; nctx.setTransform(dpr,0,0,dpr,0,0); if(nextK) drawNext(); if(board) paint(); };
-const wro = new ResizeObserver(size); wro.observe($('well'));
-
-const speed = () => mode==='demo'?420:Math.max(90,650-Math.floor(lines/5)*60);
-const loop = t => { const dt=Math.min(100,t-(last||t)); last=t;
-  if(alive && !paused && visible && !document.hidden){
-    if(flashT>0) flashT-=dt;
-    if(mode==='demo' && plan){ aiAcc+=dt; if(aiAcc>70){ aiAcc=0;
-        if(plan.r>0){ turn(); plan.r--; } else if(piece.x<plan.x){ if(!move(1,0)) plan.x=piece.x; } else if(piece.x>plan.x){ if(!move(-1,0)) plan.x=piece.x; } else { if(!move(0,1)) lock(); } } }
-    else { acc+=dt; if(acc>speed()){ acc=0; if(!move(0,1)) lock(); } }
-    paint(); }
-  requestAnimationFrame(loop); };
-
-const game = {
-  start(){ mode='user'; $('game').classList.add('playing'); $('over').classList.remove('on'); reset(); $('playb').textContent='↻ Restart game'; cvs.focus({preventScroll:true}); $(innerWidth<980?'game':'play').scrollIntoView({block:'start'}); },
-  stop(){ mode='demo'; $('game').classList.remove('playing'); $('over').classList.remove('on'); $('playb').textContent='▶ Play the portfolio'; reset(); },
-  pause(v){ paused=v; } };
-$('playb').addEventListener('click',()=>game.start());
-$('again').addEventListener('click',()=>game.start());
-const act = a => { if(mode!=='user'||!alive||paused) return; ({l:()=>move(-1,0),R:()=>move(1,0),r:turn,d:()=>{ if(move(0,1)) score+=1; else lock(); },h:hard})[a](); paint(); };
-document.querySelector('.pad').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(b){ e.preventDefault(); act(b.dataset.a); } });
+const fmt = n => n.toLocaleString('en');
+const drawPac = (x,y,r,m) => { px2.fillStyle=power>0?'#00a86b':'#0a0a0a'; px2.beginPath(); px2.moveTo(x,y); px2.arc(x,y,r,m,Math.PI*2-m); px2.closePath(); px2.fill();
+  px2.fillStyle='#fff'; px2.beginPath(); px2.arc(x+2,y-r*.5,2.6,0,7); px2.fill(); };
+const drawGhost = g => { const x=g.x, y=g.y+Math.sin(g.w)*3, r=15; px2.fillStyle=power>0?'#7ee0b5':'#fff'; px2.strokeStyle='#0a0a0a'; px2.lineWidth=2;
+  px2.beginPath(); px2.arc(x,y-4,r,Math.PI,0); px2.lineTo(x+r,y+r-2); for(let k=0;k<4;k++){ px2.lineTo(x+r-(k*2+1)*r/4,y+r-8+(k%2?0:0)); px2.lineTo(x+r-(k*2+2)*r/4,y+r-2); } px2.closePath(); px2.fill(); px2.stroke();
+  px2.fillStyle='#0a0a0a'; px2.font='800 13px "Schibsted Grotesk",sans-serif'; px2.textAlign='center'; px2.fillText(g.l,x,y-r-8); px2.fillRect(x-6,y-8,3,5); px2.fillRect(x+3,y-8,3,5); };
+const frame = dt => {
+  const spd=(power>0?190:120)*dt/1000; pacX+=spd; mouth+=dt/90; if(power>0) power-=dt;
+  gT+=dt; if(gT>2600&&ghosts.length<3){ gT=0; ghost(); }
+  ghosts.forEach(g=>{ g.x-=46*dt/1000; g.w+=dt/180; });
+  ghosts=ghosts.filter(g=>{ if(Math.abs(g.x-pacX)<20){ cleaned++; floats.push({x:g.x,y:mid()-20,t:1,s:g.l+' cleaned'}); return false; } return g.x>-30; });
+  dots.forEach(d=>{ if(!d.e && d.x<pacX+6){ d.e=true; eatenN+=d.p?1:37; if(d.p){ power=2200; floats.push({x:d.x,y:mid()-24,t:1,s:d.p+' boost'}); } } });
+  floats.forEach(f=>{ f.t-=dt/1100; f.y-=dt/40; }); floats=floats.filter(f=>f.t>0);
+  if(pacX>W+24){ insight(); lap++; pacX=-24; build(); }
+  $('cdp').textContent=fmt(eatenN); $('cis').textContent=fmt(cleaned);
+  // paint
+  px2.clearRect(0,0,W,H);
+  const bh=base(), top=18;
+  px2.strokeStyle='rgba(10,10,10,.15)'; px2.lineWidth=1; px2.beginPath(); px2.moveTo(0,bh+.5); px2.lineTo(W,bh+.5); px2.stroke();
+  dots.forEach(d=>{ if(d.e){ const h=d.v*(bh-top); px2.fillStyle=d.x>pacX-70?'#7ee0b5':'#00a86b'; px2.fillRect(d.x-7,bh-h,14,h); px2.strokeStyle='#0a0a0a'; px2.lineWidth=1.5; px2.strokeRect(d.x-7+.75,bh-h+.75,12.5,h-1.5); }
+    else if(d.p){ px2.fillStyle='#0a0a0a'; px2.beginPath(); px2.arc(d.x,mid(),7,0,7); px2.fill(); px2.font='700 13px "Schibsted Grotesk",sans-serif'; px2.textAlign='center'; px2.fillText(d.p,d.x,mid()-14); }
+    else { px2.fillStyle='#0a0a0a'; px2.fillRect(d.x-3,mid()-3,6,6); } });
+  ghosts.forEach(drawGhost);
+  drawPac(pacX,mid(),17,(Math.abs(Math.sin(mouth))*0.7+0.05));
+  floats.forEach(f=>{ px2.globalAlpha=Math.max(0,f.t); px2.fillStyle='#0a0a0a'; px2.font='800 13px "Schibsted Grotesk",sans-serif'; px2.textAlign='center'; px2.fillText(f.s,f.x,f.y); px2.globalAlpha=1; });
+};
+const loop = t => { const dt=Math.min(60,t-(last||t)); last=t; if(laneOn && !paused && !document.hidden) frame(dt); requestAnimationFrame(loop); };
+new IntersectionObserver(es=>{ laneOn=es[0].isIntersecting; },{threshold:.05}).observe(pc);
+const game = { pause(v){ paused=v; } };
+sizeL();
+if(reduce){ pacX=W*0.62; dots.forEach(d=>{ if(d.x<pacX) d.e=true; }); ghost(W*0.8); laneOn=false; const save=power; frame(0); insight(); }
+else requestAnimationFrame(loop);
 
 addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); $('cmd').classList.contains('on')?closeCmd():openCmd(); return; }
   if($('cmd').classList.contains('on')){ if(e.key==='Escape') closeCmd(); return; }
-  if($('pane').classList.contains('on')){ if(e.key==='Escape') closeCase(); if(e.key==='ArrowRight') $('pn').click(); if(e.key==='ArrowLeft') $('pp').click(); return; }
-  if(mode!=='user'||!visible) return;
-  const map={ArrowLeft:'l',ArrowRight:'R',ArrowUp:'r',ArrowDown:'d',' ':'h'};
-  if(e.key==='Escape'){ game.stop(); return; }
-  if(e.key==='p'||e.key==='P'){ paused=!paused; return; }
-  if(map[e.key]){ e.preventDefault(); act(map[e.key]); } });
-
-new IntersectionObserver(es=>{ visible=es[0].isIntersecting; },{threshold:.15}).observe($('game'));
-size(); reset(); if(reduce){ paint(); } requestAnimationFrame(loop);
+  if($('pane').classList.contains('on')){ if(e.key==='Escape') closeCase(); if(e.key==='ArrowRight') $('pn').click(); if(e.key==='ArrowLeft') $('pp').click(); } });
 
 /* ---------- headline, counters, reveal, nav ---------- */
 const words=['procurement','trade','risk','pricing','supply chain','reporting'];let wi=0;
@@ -582,7 +514,8 @@ const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) re
 document.querySelectorAll('[data-to],.rv').forEach(x=>io.observe(x));
 const links=[...document.querySelectorAll('.bar nav a')];
 const ids=['play','work','about','cv','contact'];
-const spy = () => { const h=document.documentElement; $('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+let lastY=0;
+const spy = () => { const h=document.documentElement, pct=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100; $('eat').style.width=pct+'%'; const pm=$('pm'); pm.style.left=pct+'%'; pm.classList.toggle('back',h.scrollTop<lastY); lastY=h.scrollTop;
   let curId='play'; ids.forEach(id=>{ if($(id).getBoundingClientRect().top < innerHeight*0.4) curId=id; });
   if(h.scrollTop+h.clientHeight>=h.scrollHeight-4) curId='contact';
   links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+curId)); };
