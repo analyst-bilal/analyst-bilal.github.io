@@ -4,86 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilal Ahmed | Business and data analyst</title>
-<meta name="claude:search" content="Compact personal portfolio website of a business and data analyst. Visitors filter fourteen case studies, open a full panel for each case, see matching skills for a chosen role, and read experience, education, skills and contact in one ruled grid. Styled like a medicine box label: black rules, white, emerald green and pale pink blocks. Also a CV site, résumé page or analytics portfolio.">
+<meta name="claude:search" content="Playful portfolio website of a business and data analyst. A Tetris board in the header plays itself, visitors can take over, and each cleared line unlocks one of fourteen case studies; there is also a search palette, experience tabs and role filters. Styled like a medicine box label with black rules and emerald, pink, black and white blocks. Also a CV site, résumé page or game-like portfolio.">
 <meta name="description" content="Bilal Ahmed, business and data analyst in France. Python, SQL, Excel and Power BI case studies in procurement, trade, risk, pricing and supply chain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eaf5ef);--soft:light-dark(#4d5551,#9fb5aa);--rule:light-dark(#0a0a0a,#1f5a40);--em:#00a86b;--pk:#ffd6e0;--on:#0a0a0a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eaf5ef);--soft:light-dark(#4d5551,#9fb5aa);--rule:light-dark(#0a0a0a,#1f5a40);--em:#00a86b;--mint:#7ee0b5;--pk:#ffd6e0;--rose:#ff8fab;--on:#0a0a0a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
 a{color:inherit}
-.box{max-width:1240px;margin:clamp(12px,3vw,32px) auto;border:2px solid var(--rule);background:var(--rule);display:grid;gap:2px}
+button{font:inherit;color:inherit}
+.box{max-width:1240px;margin:0 auto clamp(12px,3vw,32px);border:2px solid var(--rule);border-top:0;background:var(--rule);display:grid;gap:2px}
 .box>*{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
-.em{background:var(--em)!important;color:var(--on)}.pk{background:var(--pk)!important;color:var(--on)}.bk{background:var(--on)!important;color:#fff}
 .lab{font-size:13px;font-weight:700;margin:0 0 10px;opacity:.75}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--on);background:var(--on);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--on)}
+.btn.ghost{background:transparent;color:var(--on)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
+
+<style>
+.bar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:2px solid var(--rule)}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 18px;padding:10px clamp(16px,2.2vw,24px);border-inline:2px solid var(--rule);flex-wrap:wrap}
+.bar b{font-size:19px;font-weight:900;margin-right:auto;display:flex;align-items:center;gap:8px}
+.bar b i{width:14px;height:14px;background:var(--em);box-shadow:14px 0 0 var(--pk),0 14px 0 var(--on)}
+.bar b{padding-bottom:14px;margin-bottom:-14px}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 10px}
+.bar nav a[aria-current=true]{background:var(--em);color:var(--on)}
+.kbtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.kbtn kbd{font:700 12px "Schibsted Grotesk",sans-serif;background:var(--pk);color:var(--on);padding:2px 6px}
+.prog{position:absolute;left:0;bottom:-2px;height:3px;background:var(--em);width:0}
+@media(max-width:720px){.bar nav{display:none}}
+</style>
+<header class="bar">
+  <div class="in">
+    <b><i></i>Bilal Ahmed</b>
+    <nav aria-label="Sections"><a href="#play">Play</a><a href="#work">Work</a><a href="#about">About</a><a href="#cv">Experience</a><a href="#contact">Contact</a></nav>
+    <button class="kbtn" id="kopen" type="button">Search <kbd>Ctrl K</kbd></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
 <main class="box" id="top">
 
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
-.top b{font-size:20px;font-weight:800;margin-right:auto}
-.top a{text-decoration:none;font-weight:600;padding:8px 0}
-.top a:hover{text-decoration:underline}
-.top .pill{background:var(--em);color:var(--on);padding:6px 12px;font-weight:700;font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px;padding:0!important;background:var(--rule)!important}
+.hero>*{padding:clamp(18px,3vw,36px)}
+.hl{background:var(--em);color:var(--on);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.pill{align-self:flex-start;background:var(--on);color:#fff;font-weight:700;font-size:13px;padding:6px 12px}
+.hl h1{font-size:clamp(36px,4.8vw,60px)}
+.rot{display:inline-block;background:var(--on);color:var(--mint);padding:0 .14em;animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.hl p{font-size:17px;margin:0;max-width:44ch}
+.hl .row{display:flex;flex-wrap:wrap;gap:10px}
+.hl .hint{font-size:14px;font-weight:600;border-top:2px solid var(--on);padding-top:12px}
+.game{background:var(--pk);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:18px;align-items:stretch}
+.well{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:300px}
+canvas{display:block;background:#fff;border:2px solid var(--on);touch-action:none}
+canvas:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center}
+.over.on{display:flex}
+.over div{background:#fff;border:2px solid var(--on);padding:18px 20px;box-shadow:6px 6px 0 var(--on)}
+.side{display:flex;flex-direction:column;gap:10px}
+.cell{background:#fff;border:2px solid var(--on);padding:10px 12px}
+.cell .lab{margin:0 0 4px}
+.cell strong{font-size:26px;font-weight:900;line-height:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#nextc{display:block;margin-top:4px}
+.meter{height:10px;background:var(--pk);border:2px solid var(--on);margin-top:6px}
+.meter i{display:block;height:100%;background:var(--em);width:0;transition:width .4s}
+.ins{background:var(--on);color:#fff;border-color:var(--on);flex:1;display:flex;flex-direction:column;gap:6px}
+.ins strong{color:var(--mint);font-size:30px}
+.ins p{margin:0;font-size:13px}
+.ins h3{font-size:16px}
+.ins button{margin-top:auto;align-self:flex-start;min-height:40px;padding:0 12px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.ins.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04);box-shadow:0 0 0 6px var(--em)}100%{transform:scale(1)}}
+.pad{display:none;grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.playing .pad{display:grid}
+.pad button{min-height:52px;border:2px solid var(--on);background:#fff;font-size:20px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.pad button:active{background:var(--em)}
+.keys{font-size:13px;margin:0}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+@media(max-width:560px){.well{order:0}.pad{order:1}.side{order:2}}
+@media(max-width:560px){.game{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.ins{grid-column:1/-1}.keys{display:none}}
 </style>
-<div class="top">
-  <b>Bilal Ahmed</b>
-  <a href="#work">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a>
-  <span class="pill">Internship from Mar/Apr 2027 · M2 work-study 2027–28</span>
-</div>
+<section class="hero" id="play">
+  <div class="hl">
+    <span class="pill">Open to internship from Mar/Apr 2027 · M2 work-study 2027–28</span>
+    <h1>Data that fits together, for <span class="rot" id="rot">procurement</span> decisions.</h1>
+    <p>Business and data analyst. Four years of reporting and risk work at a national reinsurer, now in an applied-economics master's in France.</p>
+    <div class="row"><button class="btn" id="playb" type="button">▶ Play the portfolio</button><a class="btn ghost" href="#work">See case studies</a></div>
+    <p class="hint">Each piece is a skill. Every line you clear unlocks a case study. The board is playing itself until you take over.</p>
+  </div>
+  <div class="game" id="game">
+    <div class="well" id="well">
+      <canvas id="brd" tabindex="0" aria-label="Tetris board. Press Play, then use arrow keys to move and rotate, space to drop."></canvas>
+      <div class="over" id="over"><div><h3 id="ovt">Game over</h3><p id="ovp" style="margin:6px 0 12px"></p><button class="btn" id="again" type="button">Play again</button></div></div>
+    </div>
+    <div class="side">
+      <div class="cell"><p class="lab">Next skill</p><strong id="nextn" style="font-size:18px">SQL</strong><canvas id="nextc" width="80" height="40" aria-hidden="true" style="border:0;background:transparent"></canvas></div>
+      <div class="duo"><div class="cell"><p class="lab">Score</p><strong id="score">0</strong></div><div class="cell"><p class="lab">Lines</p><strong id="lines">0</strong></div></div>
+      <div class="cell"><p class="lab">Case studies unlocked</p><strong id="unl">0 / 14</strong><div class="meter"><i id="meter"></i></div></div>
+      <div class="cell ins" id="ins" aria-live="polite"><p class="lab" style="opacity:.7">Latest unlock</p><h3 id="it">Clear a line to unlock</h3><strong id="ik">?</strong><p id="iks">Each cleared line reveals one case study, with its headline result.</p><button type="button" id="iopen" hidden>Open case →</button></div>
+      <p class="keys" id="keys">← → move · ↑ rotate · ↓ soft drop · Space drop · Esc exit</p>
+    </div>
+    <div class="pad" aria-label="Touch controls"><button type="button" data-a="l" aria-label="Move left">◀</button><button type="button" data-a="r" aria-label="Rotate">⟳</button><button type="button" data-a="d" aria-label="Soft drop">▼</button><button type="button" data-a="h" aria-label="Hard drop">⤓</button><button type="button" data-a="R" aria-label="Move right">▶</button></div>
+  </div>
+</section>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;padding:0!important;background:var(--rule)!important}
-.hero>*{padding:clamp(18px,3vw,36px)}
-.hero h1{font-size:clamp(34px,4.6vw,56px);max-width:15ch}
-.rot{display:inline-block;background:var(--on);color:var(--em);padding:0 .14em;animation:up .45s ease both}
-@keyframes up{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
-.hero p{font-size:17px;max-width:54ch;margin:16px 0 0}
-.chart{display:flex;flex-direction:column;gap:10px}
-.bars{flex:1;min-height:220px;display:flex;align-items:flex-end;gap:6px;border-bottom:2px solid var(--on)}
-.bar{position:relative;flex:1;height:100%}
-.bar i{position:absolute;left:0;right:0;background:var(--em);transform-origin:bottom;transform:scaleY(var(--s,0));transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--n)*.18s)}
-.bars.go .bar i{--s:1}
-.bar:hover i{filter:brightness(1.15)}
-.bar[data-v]:hover::after{content:attr(data-v);position:absolute;left:50%;bottom:calc(var(--top) + 8px);transform:translateX(-50%);background:var(--on);color:#fff;font-size:13px;font-weight:700;padding:4px 8px;white-space:nowrap;z-index:2}
-.chart{cursor:pointer}
-.bar.t i{background:var(--on)}
-.bar.n i{background:repeating-linear-gradient(135deg,var(--on) 0 3px,transparent 3px 7px)}
-.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.2;text-align:center}
-.keys b{display:block;font-weight:700}
-.chart small{font-size:13px}
-@media(max-width:820px){.hero{grid-template-columns:1fr}}
-@media(max-width:480px){.keys{grid-template-columns:repeat(4,minmax(0,1fr));text-align:left;row-gap:8px}}
+.tick{background:var(--on)!important;color:#fff;padding:12px 0!important;overflow:hidden}
+.tick .tr{display:flex;gap:28px;width:max-content;animation:tk 40s linear infinite;font-weight:700;font-size:15px}
+.tick:hover .tr{animation-play-state:paused}
+.tick span{display:flex;align-items:center;gap:28px}
+.tick span::after{content:"";width:10px;height:10px;background:var(--em)}
+.tick span:nth-child(3n)::after{background:var(--pk)}
+@keyframes tk{to{transform:translateX(-50%)}}
 </style>
-<div class="hero">
-  <div class="em">
-    <p class="lab">Business &amp; data analyst · France</p>
-    <h1>Reconciled numbers for <span class="rot" id="rot">procurement</span> decisions.</h1>
-    <p>Four years of reporting and risk analysis at a national reinsurer, now in an applied-economics master's. Python, SQL, Excel and Power BI.</p>
-  </div>
-  <div class="pk chart" role="img" aria-label="Revenue bridge from 191,322 to 422,290: volume plus 162,500, price plus 64,972, mix minus 622, new plus 8,987, lost minus 4,868.">
-    <p class="lab" style="margin:0">Revenue bridge, Jan–Apr 1997 → 1998</p>
-    <div class="bars" id="bars"></div>
-    <div class="keys" id="keys"></div>
-    <small>From the commercial review below (Microsoft's fictional Northwind sample). Closes to the cent.</small>
-  </div>
-</div>
+<div class="tick" aria-label="Skills"><div class="tr" id="tr"></div></div>
 
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0!important;background:var(--rule)!important}
 .stats div{background:var(--bg);padding:16px clamp(16px,2vw,24px)}
-.stats strong{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1}
+.stats strong{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:900;line-height:1}
+.stats div:nth-child(2) strong{color:var(--em)}
 .stats span{font-size:13px;color:var(--soft)}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -95,114 +150,139 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </div>
 
 <style>
-#work .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-#work h2{font-size:clamp(26px,3vw,34px)}
+#work .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+#work h2,#about h2,#cv h2{font-size:clamp(26px,3vw,36px)}
 .f{display:flex;flex-wrap:wrap;gap:6px}
-.f button{font:600 13px "Schibsted Grotesk",sans-serif;min-height:36px;padding:0 12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.f button{font-weight:600;font-size:13px;min-height:36px;padding:0 12px;border:2px solid var(--ink);background:transparent;cursor:pointer}
 .f button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:var(--on)}
+.match{margin:0 0 14px;font-size:15px}.match b{background:var(--pk);color:var(--on);padding:1px 6px;margin-right:2px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
-.card{background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card{position:relative;background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--em);z-index:1}
 .card.lead{background:var(--pk);color:var(--on)}
-.card h3{font-size:18px}
+.card.lead:hover{box-shadow:6px 6px 0 var(--on)}
+.card.got::before{content:"Unlocked";position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--on);color:var(--mint);padding:2px 6px}
+.card h3{font-size:18px;padding-right:64px}
 .card .d{font-size:12px;font-weight:700;color:var(--soft)}
 .card.lead .d{color:#4d5551}
-.card .k{font-size:30px;font-weight:800;line-height:1;color:var(--em)}
+.card .k{font-size:30px;font-weight:900;line-height:1;color:var(--em)}
 .card.lead .k{color:var(--on)}
 .card .ks{font-size:13px;margin:0}
-.card{cursor:pointer;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--em);position:relative;z-index:1}
-.card.lead:hover{box-shadow:6px 6px 0 var(--on)}
-.open{margin-top:auto;align-self:flex-start;font:700 14px "Schibsted Grotesk",sans-serif;min-height:40px;padding:0 14px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.open{margin-top:auto;align-self:flex-start;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border:2px solid currentColor;background:transparent;cursor:pointer}
 .card:hover .open{background:var(--on);color:#fff;border-color:var(--on)}
-.pane{position:fixed;inset:0;z-index:20;background:rgba(4,20,13,.55);display:none;align-items:center;justify-content:center;padding:16px}
-.pane.on{display:flex}
-.sheet{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border:2px solid var(--on);background:var(--bg);color:var(--ink);display:grid;gap:2px;background:var(--rule);animation:up .3s ease both}
-.sheet>*{background:var(--bg);padding:20px 24px}
-.sheet .sh{background:var(--pk);color:var(--on);display:flex;justify-content:space-between;gap:12px;align-items:start}
-.sheet h3{font-size:clamp(24px,3vw,32px)}
-.sheet .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;color:var(--em)}
-.sheet .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:0;background:var(--rule)}
-.sheet .row>div{background:var(--bg);padding:16px 24px}
-.sheet .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-@media(max-width:560px){.sheet .nav>a{order:3;width:100%;text-align:center}}
-.sheet button{font:700 14px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.sheet .x{border-color:var(--on);color:var(--on);min-width:44px;padding:0}
-@media(max-width:560px){.sheet .row{grid-template-columns:1fr}}
-.card.lead .m{color:#4d5551}
 .fill{background:var(--em);color:var(--on);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .fill b{font-size:18px}.fill a{font-weight:700}
-.match{margin:-4px 0 14px;font-size:15px}.match b{background:var(--pk);color:var(--on);padding:1px 6px}
 .note{font-size:13px;color:var(--soft);margin:12px 0 0}
 @media(max-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}}
 </style>
 <section id="work">
-  <div class="head"><h2>Case studies</h2><div><p class="lab" style="margin:0 0 6px">I'm hiring for…</p><div class="f" id="filters" role="group" aria-label="Filter case studies by role"></div></div></div>
+  <div class="head"><div><p class="lab">Case studies</p><h2>Fourteen questions, answered with data.</h2></div><div><p class="lab" style="margin:0 0 6px">I'm hiring for…</p><div class="f" id="filters" role="group" aria-label="Filter case studies by role"></div></div></div>
   <p class="match" id="match" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <p class="note">Personal projects built with AI assistance, on public, sample or synthetic data as labelled; results are project analyses, not employment outcomes. Pink cards are the lead studies.</p>
 </section>
 
 <style>
-.cv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;padding:0!important;background:var(--rule)!important}
-.cv>div{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
-.cv h2{font-size:24px;margin-bottom:12px}
-.job{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
-.job .w{font-size:13px;font-weight:600;color:var(--soft)}
-.job h3{font-size:16px}
-.job p{margin:2px 0 0;font-size:14px}
-.job .o{font-weight:600}
-.edu div{padding:10px 0;border-top:1px solid var(--rule)}
-.edu h3{font-size:16px}.edu p{margin:2px 0 0;font-size:14px}
-@media(max-width:820px){.cv{grid-template-columns:1fr}}
-@media(max-width:420px){.job{grid-template-columns:1fr;gap:2px}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:0!important;background:var(--rule)!important}
+.bento>div{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
+.b1{grid-column:span 3;grid-row:span 2}
+.b2{grid-column:span 3;background:var(--pk)!important;color:var(--on)}
+.b3,.b4,.b5{grid-column:span 1}
+.b3{grid-column:span 3}
+.b6{grid-column:span 2}.b7{grid-column:span 2;background:var(--on)!important;color:#fff}.b8{grid-column:span 2}
+.b1 p{font-size:17px;max-width:56ch;margin:12px 0 0}
+.b1 .fr{font-size:15px;color:var(--soft);border-left:4px solid var(--em);padding-left:12px}
+.pr{display:grid;gap:8px;margin-top:4px}
+.pr div{display:flex;align-items:center;gap:10px;font-weight:600}
+.pr div::before{content:"";width:12px;height:12px;flex:none;background:var(--em)}
+.pr div:nth-child(2n)::before{background:var(--on)}
+.bento ul{list-style:none;margin:0;padding:0}
+.bento li{font-size:14px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--rule) 25%,transparent)}
+.bento li span{opacity:.7}
+.b7 li{border-color:#2a2a2a}
+.edu h3{font-size:16px;margin-top:10px}.edu p{margin:2px 0 0;font-size:14px}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bento>div{grid-column:span 2!important;grid-row:auto!important}}
 </style>
-<div class="cv rv" id="cv">
-  <div><h2>Experience</h2><div id="jobs"></div></div>
-  <div class="edu"><h2>Education</h2>
-    <div><h3>Master BDEEM, applied economics</h3><p>Université Marie et Louis Pasteur · in progress</p><p>Econometrics, applied economics, auctions and procurement.</p></div>
-    <div><h3>Bachelor of Business Administration</h3><p>Sukkur IBA University · 2017–2021</p><p>Business statistics, research methods, econometrics. Sindh Endowment Scholarship.</p></div>
-    <p class="lab" style="margin:16px 0 4px">En bref</p>
-    <p lang="fr" style="margin:0;font-size:14px">Analyste business et données, quatre ans en reporting et analyse des risques en réassurance. Stage recherché à partir de mars/avril 2027, puis alternance en M2.</p>
-  </div>
-</div>
+<section class="bento rv" id="about">
+  <div class="b1"><p class="lab">About</p><h2>Numbers people can trust, framed around a decision.</h2>
+    <p>At Pakistan Reinsurance Company I built a Risk Card monitoring system, streamlined SQL extraction from ERP and RMS systems, and prepared the premium and risk-acceptance reports underwriting relied on. Before that I ran a sales territory for Shell's distributor.</p>
+    <p>My master's adds econometrics, auctions and procurement. Every project here starts from a question a manager would ask, gives one checked result with its source, and says what the data cannot tell you.</p>
+    <p class="fr" lang="fr">En bref : analyste business et données, quatre ans en reporting et analyse des risques en réassurance. Stage recherché à partir de mars/avril 2027, puis alternance en M2.</p></div>
+  <div class="b2"><p class="lab">How I work</p><div class="pr"><div>Decision first: question, answer, limits</div><div>Reconciled: bridges close, totals tie out</div><div>Reproducible: one command, tested on every change</div><div>Honest: sample data labelled, nothing inflated</div></div></div>
+  <div class="b3 edu"><p class="lab">Education</p><h3>Master BDEEM, applied economics</h3><p>Université Marie et Louis Pasteur, France · in progress</p><h3>BBA, Sukkur IBA University</h3><p>2017–2021 · Sindh Endowment Scholarship</p></div>
+  <div class="b6"><p class="lab">Tools and methods</p><ul id="tools"></ul></div>
+  <div class="b7"><p class="lab">Certifications</p><ul id="certs"></ul></div>
+  <div class="b8"><p class="lab">Languages and honours</p><ul id="langs"></ul></div>
+</section>
 
 <style>
-.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:0!important;background:var(--rule)!important}
-.sk>div{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
-.sk ul{list-style:none;margin:0;padding:0}
-.sk li{font-size:14px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--rule) 25%,transparent)}
-.sk li span{color:var(--soft)}
-@media(max-width:820px){.sk{grid-template-columns:1fr}}
+.xp{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;margin-top:16px}
+.tabs{display:flex;flex-direction:column;border-left:2px solid var(--rule)}
+.tabs button{text-align:left;padding:12px 16px;min-height:48px;border:0;background:transparent;cursor:pointer;font-weight:600;margin-left:-2px;border-left:4px solid transparent}
+.tabs button[aria-selected=true]{border-left-color:var(--em);background:var(--pk);color:var(--on)}
+.tabs button:hover{background:color-mix(in srgb,var(--pk) 50%,transparent)}
+.tp h3{font-size:22px}
+.tp .o{font-weight:700;color:var(--em);margin:4px 0}
+.tp .w{font-size:13px;color:var(--soft);margin:0 0 12px}
+.tp ul{margin:0;padding:0;list-style:none;max-width:70ch}
+.tp li{padding:8px 0 8px 22px;position:relative;border-top:1px solid color-mix(in srgb,var(--rule) 25%,transparent)}
+.tp li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;background:var(--em)}
+@media(max-width:700px){.xp{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--rule)}.tabs button{flex:none;border-left:0;border-bottom:4px solid transparent;margin:0 0 -2px}.tabs button[aria-selected=true]{border-bottom-color:var(--em)}}
 </style>
-<div class="sk rv">
-  <div><p class="lab">Tools and methods</p><ul id="tools"></ul></div>
-  <div><p class="lab">Certifications</p><ul id="certs"></ul></div>
-  <div><p class="lab">Languages and honours</p><ul id="langs"></ul></div>
-</div>
+<section class="rv" id="cv">
+  <p class="lab">Experience</p><h2>Four years where reporting met risk.</h2>
+  <div class="xp"><div class="tabs" role="tablist" id="tabs" aria-label="Employers"></div><div class="tp" role="tabpanel" id="tp"></div></div>
+</section>
 
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:2px;padding:0!important;background:var(--rule)!important}
-.ct>*{padding:clamp(16px,2.2vw,24px)}
-.ct h2{font-size:clamp(22px,2.6vw,30px)}
+.ct>*{padding:clamp(16px,2.2vw,24px);background:var(--bg)}
+.ct .bk{background:var(--on);color:#fff}
+.ct h2{font-size:clamp(24px,2.8vw,34px)}
 .ct p{margin:8px 0 0;font-size:14px}
-.ct a{display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;font-weight:800;font-size:18px;background:var(--bg)}
-.ct a small{font-weight:400;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
-.ct a:hover{background:var(--pk);color:var(--on)}
-.ct a:hover small{color:var(--on)}
+.ct a,.ct button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-decoration:none;font-weight:800;font-size:18px;border:0;cursor:pointer;text-align:left}
+.ct small{font-weight:400;font-size:13px;opacity:.7;overflow-wrap:anywhere}
+.ct a:hover,.ct button:hover{background:var(--pk);color:var(--on)}
 @media(max-width:820px){.ct{grid-template-columns:1fr}}
 </style>
-<div class="ct rv" id="contact">
+<section class="ct rv" id="contact">
   <div class="bk"><h2>Hiring an analyst for 2027?</h2><p>Internship from March/April 2027 and M2 work-study 2027–2028: BI, economic or market analysis, procurement, supply chain or risk. Based in France.</p></div>
-  <a href="mailto:bilzzsatti@gmail.com">Email<small>bilzzsatti@gmail.com</small></a>
+  <button type="button" id="copy">Email <small id="copys">bilzzsatti@gmail.com · click to copy</small></button>
   <a href="https://www.linkedin.com/in/bilal-ahmed-171939149" target="_blank" rel="noopener">LinkedIn<small>in/bilal-ahmed-171939149</small></a>
   <a href="https://github.com/analyst-bilal" target="_blank" rel="noopener">GitHub<small>analyst-bilal</small></a>
-</div>
-<p style="margin:0;font-size:13px;color:var(--soft)">© 2026 Bilal Ahmed · Projects built with AI assistance and checked by automated tests.</p>
+</section>
+<p style="margin:0;font-size:13px;color:var(--soft)">© 2026 Bilal Ahmed · Projects built with AI assistance and checked by automated tests · Press Ctrl K to search.</p>
 
 </main>
+
+<style>
+.pane{position:fixed;inset:0;z-index:30;background:rgba(4,20,13,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.pane.on{display:flex}
+.sheet{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border:2px solid var(--on);display:grid;gap:2px;background:var(--rule);animation:up .3s ease both}
+.sheet>*{background:var(--bg);padding:20px 24px}
+.sheet .sh{background:var(--pk);color:var(--on);display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sheet h3{font-size:clamp(24px,3vw,32px)}
+.sheet .big{font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1;color:var(--em)}
+.sheet .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:0;background:var(--rule)}
+.sheet .row>div{background:var(--bg);padding:16px 24px}
+.sheet .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.sheet button{font-weight:700;font-size:14px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;cursor:pointer}
+.sheet .x{border-color:var(--on);color:var(--on);min-width:44px;padding:0}
+.cmd{position:fixed;inset:0;z-index:40;background:rgba(4,20,13,.55);display:none;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.cmd.on{display:flex}
+.cbox{width:min(600px,100%);background:var(--bg);border:2px solid var(--on);box-shadow:8px 8px 0 var(--em);animation:up .2s ease both}
+.cbox input{width:100%;font:600 17px "Schibsted Grotesk",sans-serif;padding:16px 18px;border:0;border-bottom:2px solid var(--rule);background:var(--bg);color:var(--ink);outline:0}
+.cbox ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.cbox li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;cursor:pointer}
+.cbox li span{font-size:13px;color:var(--soft)}
+.cbox li[aria-selected=true]{background:var(--pk);color:var(--on)}
+.cbox li[aria-selected=true] span{color:#4d5551}
+@media(max-width:560px){.sheet .row{grid-template-columns:1fr}.sheet .nav>a{order:3;width:100%;text-align:center}}
+</style>
 <div class="pane" id="pane" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="sheet" id="sheet"></div></div>
+<div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Search"><div class="cbox"><input id="q" type="text" placeholder="Search case studies, skills or sections…" autocomplete="off" aria-label="Search"><ul id="ql" role="listbox"></ul></div></div>
 
 <script>
 {
@@ -285,82 +365,229 @@ const P = [
 ];
 
 const JOBS = [
- ['Mar 2022 – Aug 2026','Management Associate','Pakistan Reinsurance Company Limited, Karachi','Built a Risk Card monitoring system (reported +25% departmental productivity); streamlined SQL extraction from ERP and RMS (reported +15% processing efficiency); tailored premium and risk-acceptance reports (reported −40% preparation time).'],
- ['Dec 2021 – Feb 2022','Territory Sales Manager','Shell Pakistan (Sana Distribution), Karachi','Led a sales team; tracked targets, outlet productivity and distribution KPIs.'],
- ['Sep – Dec 2021','Marketing Executive','BeFiler Pvt Ltd, Karachi','Customer-support marketing, reporting and targeted communications.'],
- ['Jun – Aug 2021','Marketing and Sales Intern','PepsiCo (Sukkur Beverages), Karachi','Field sales, merchandising and key-account performance.']
+ {c:'Pakistan Reinsurance',t:'Management Associate',o:'Pakistan Reinsurance Company Limited · Karachi',w:'Mar 2022 – Aug 2026',b:[
+  'Developed a Risk Card system for monitoring and assessment, with a reported 25% increase in departmental productivity.',
+  'Improved Excel-based data compilation and checks for limit decisions; streamlined SQL extraction from ERP and RMS systems, with a reported 15% gain in processing efficiency.',
+  'Prepared tailored reports on premiums and risk acceptances, cutting preparation time by a reported 40%.',
+  'Analysed risk distribution and contributed to ERP improvements and data reliability with business partners.']},
+ {c:'Shell (Sana Distribution)',t:'Territory Sales Manager',o:'Shell Pakistan (Sana Distribution) · Karachi',w:'Dec 2021 – Feb 2022',b:[
+  'Led a sales team and monitored targets, outlet productivity and distribution KPIs.',
+  'Supported team development through product, sales and industry training.']},
+ {c:'BeFiler',t:'Marketing Executive',o:'BeFiler Pvt Ltd · Karachi',w:'Sep – Dec 2021',b:['Coordinated customer-support marketing activities, reporting and targeted communications.']},
+ {c:'PepsiCo',t:'Marketing and Sales Intern',o:'PepsiCo (Sukkur Beverages) · Karachi',w:'Jun – Aug 2021',b:['Supported field sales, product visibility, merchandising and key-account performance.']}
 ];
-const TOOLS = [['Python','pipelines, unit tests, CI'],['SQL','SQLite, window functions, ERP/RMS extraction'],['Excel','live-formula models, data checks'],['Power BI','data models, dashboards'],['Econometrics','forecast evaluation, decomposition']];
+const TOOLS = [['Python','pipelines, unit tests, CI'],['SQL','SQLite, window functions, ERP/RMS'],['Excel','live-formula models, checks'],['Power BI','data models, dashboards'],['Econometrics','forecasting, decomposition']];
 const CERTS = [['Certified in Cybersecurity (CC)','ISC2, 2024'],['Excel and Power BI data analysis','2024'],['SQL fundamentals and ETL','2023'],['Python for beginners','2023'],['Microsoft Office Specialist','2017']];
 const LANGS = [['English','IELTS Academic 7'],['French','A1 → A2'],['Urdu','native'],['Sindhi','B1–B2'],['Hult Prize organising team','Best Campus Award 2017']];
+const TICK = ['Python','SQL','Excel','Power BI','Econometrics','Procurement analytics','Trade data','Risk reporting','Forecast evaluation','Data quality','Reserving methods','Supply chain KPIs','ISC2 CC','IELTS 7'];
+const MATCH = {'All':'All fourteen studies. Lead studies in pink.','BI & reporting':'Relevant skills: <b>SQL</b><b>Power BI</b><b>Excel</b><b>data controls</b> plus four years of ERP/RMS reporting.','Procurement & trade':'Relevant skills: <b>spend and award analysis</b><b>trade data</b><b>cost attribution</b> plus the master\'s procurement and auctions course.','Economics':'Relevant skills: <b>econometrics</b><b>forecast evaluation</b><b>decomposition</b><b>public statistics</b>','Risk & insurance':'Relevant skills: <b>reserving methods</b><b>budget-at-risk</b><b>risk reporting</b> plus four years at a national reinsurer.','Supply chain':'Relevant skills: <b>ABC-XYZ</b><b>safety stock</b><b>Excel models</b><b>distribution KPIs</b>','Product analytics':'Relevant skills: <b>experiment design</b><b>power analysis</b><b>guardrail metrics</b>'};
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const li = a => a.map(([x,y])=>`<li>${esc(x)} <span>· ${esc(y)}</span></li>`).join('');
 $('tools').innerHTML = li(TOOLS); $('certs').innerHTML = li(CERTS); $('langs').innerHTML = li(LANGS);
-$('jobs').innerHTML = JOBS.map(([w,t,o,b])=>`<div class="job"><span class="w">${esc(w)}</span><div><h3>${esc(t)}</h3><p class="o">${esc(o)}</p><p>${esc(b)}</p></div></div>`).join('');
+$('tr').innerHTML = [...TICK,...TICK].map(t=>`<span>${esc(t)}</span>`).join('');
 
-const MATCH = {'All':'All fourteen studies. Lead studies in pink.','BI & reporting':'Relevant skills: <b>SQL</b> <b>Power BI</b> <b>Excel</b> <b>data controls</b>, plus four years of ERP/RMS reporting.','Procurement & trade':'Relevant skills: <b>spend and award analysis</b> <b>trade data</b> <b>cost attribution</b>, plus the master\'s procurement and auctions course.','Economics':'Relevant skills: <b>econometrics</b> <b>forecast evaluation</b> <b>decomposition</b> <b>public statistics</b>.','Risk & insurance':'Relevant skills: <b>reserving methods</b> <b>budget-at-risk</b> <b>risk reporting</b>, plus four years at a national reinsurer.','Supply chain':'Relevant skills: <b>ABC-XYZ</b> <b>safety stock</b> <b>Excel models</b> <b>distribution KPIs</b>.','Product analytics':'Relevant skills: <b>experiment design</b> <b>power analysis</b> <b>guardrail metrics</b>.'};
-const card = p => `<article class="card${p.lead?' lead':''}">
+/* ---------- experience tabs ---------- */
+const tabs=$('tabs');
+tabs.innerHTML = JOBS.map((j,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="tp" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(j.c)}</button>`).join('');
+const pick = i => { const j=JOBS[i];
+  tabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  $('tp').setAttribute('aria-labelledby','tab'+i);
+  $('tp').innerHTML=`<h3>${esc(j.t)}</h3><p class="o">${esc(j.o)}</p><p class="w">${esc(j.w)}</p><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`; };
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.id.slice(3))});
+tabs.addEventListener('keydown',e=>{const n=JOBS.length,c=+document.activeElement.id.slice(3);let k=null;
+  if(['ArrowDown','ArrowRight'].includes(e.key))k=(c+1)%n; if(['ArrowUp','ArrowLeft'].includes(e.key))k=(c-1+n)%n;
+  if(k!==null){e.preventDefault();pick(k);$('tab'+k).focus();}});
+pick(0);
+
+/* ---------- case grid and panel ---------- */
+const got = new Set();
+const card = p => `<article class="card${p.lead?' lead':''}${got.has(p.repo)?' got':''}">
   <span class="d">${esc(p.d.join(' · '))}</span><h3>${esc(p.t)}</h3>
   <span class="k">${esc(p.k)}</span><p class="ks">${esc(p.ks)}</p>
   <button type="button" class="open" data-r="${esc(p.repo)}">Read the case →</button></article>`;
-const fit = () => {
-  const g=$('grid'), fl=g.querySelector('.fill'); if(!fl) return;
+const fit = () => { const g=$('grid'), fl=g.querySelector('.fill'); if(!fl) return;
   const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length, n=g.querySelectorAll('.card').length, left=cols-(n%cols);
-  fl.style.gridColumn = 'span '+(left||cols);
-};
-const ro = new ResizeObserver(fit); ro.observe($('grid'));
-let cur = P, idx = 0, back = null;
+  fl.style.gridColumn='span '+(left||cols); };
+const gro = new ResizeObserver(fit); gro.observe($('grid'));
+let cur=P, idx=0, back=null, filter='All';
 const render = () => { const p=cur[idx];
   $('sheet').innerHTML = `<div class="sh"><div><p class="lab">${esc(p.d.join(' · '))} · case ${idx+1} of ${cur.length}</p><h3 id="pt">${esc(p.t)}</h3></div><button type="button" class="x" id="px" aria-label="Close">✕</button></div>
   <div><p class="lab">The question</p><p style="margin:0;font-size:18px;font-weight:600">${esc(p.q)}</p></div>
   <div><span class="big">${esc(p.k)}</span><p style="margin:8px 0 0;font-size:16px">${esc(p.ks)}</p></div>
   <div><p class="lab">What I did</p><p style="margin:0">${esc(p.r)}</p></div>
   <div class="row"><div><p class="lab">Tools</p>${esc(p.s)}</div><div><p class="lab">Data</p>${esc(p.e)}</div></div>
-  <div class="nav"><button type="button" id="pp">← Previous</button>${PUBLIC.includes(p.repo)?`<a class="open" href="${GH+p.repo}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">View code</a>`:'<a href="#contact" id="pc" style="align-self:center;font-weight:700">Code on request</a>'}<button type="button" id="pn">Next →</button></div>`;
-  $('px').onclick=close; $('pp').onclick=()=>{idx=(idx-1+cur.length)%cur.length;render()}; $('pn').onclick=()=>{idx=(idx+1)%cur.length;render()};
-  const pc=$('pc'); if(pc) pc.onclick=close;
-  $('px').focus();
-};
-const openCase = r => { idx=Math.max(0,cur.findIndex(p=>p.repo===r)); back=document.activeElement; $('pane').classList.add('on'); document.body.style.overflow='hidden'; render(); };
-function close(){ $('pane').classList.remove('on'); document.body.style.overflow=''; back?.focus?.(); }
-$('pane').addEventListener('click',e=>{ if(e.target.id==='pane') close(); });
-addEventListener('keydown',e=>{ if(!$('pane').classList.contains('on')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') $('pn').click(); if(e.key==='ArrowLeft') $('pp').click(); });
+  <div class="nav"><button type="button" id="pp">← Previous</button>${PUBLIC.includes(p.repo)?`<a class="btn" href="${GH+p.repo}" target="_blank" rel="noopener">View code</a>`:'<a href="#contact" id="pc" style="font-weight:700">Code on request</a>'}<button type="button" id="pn">Next →</button></div>`;
+  $('px').onclick=closeCase; $('pp').onclick=()=>{idx=(idx-1+cur.length)%cur.length;render()}; $('pn').onclick=()=>{idx=(idx+1)%cur.length;render()};
+  const pc=$('pc'); if(pc) pc.onclick=closeCase;
+  $('px').focus(); };
+const openCase = r => { cur = cur.some(p=>p.repo===r)?cur:P; idx=Math.max(0,cur.findIndex(p=>p.repo===r)); back=document.activeElement; $('pane').classList.add('on'); document.body.style.overflow='hidden'; game.pause(true); render(); };
+function closeCase(){ $('pane').classList.remove('on'); document.body.style.overflow=''; game.pause(false); back?.focus?.(); }
+$('pane').addEventListener('click',e=>{ if(e.target.id==='pane') closeCase(); });
 $('grid').addEventListener('click',e=>{ if(e.target.closest('.fill')) return; const c=e.target.closest('.card'); if(c) openCase(c.querySelector('.open').dataset.r); });
-const show = f => {
-  $('grid').innerHTML = (f==='All'?P:P.filter(p=>p.d.includes(f))).map(card).join('') + `<div class="fill"><b>Want to see the code or a dashboard?</b><span>Repositories, test runs and outputs are available on request.</span><a href="#contact">Get in touch</a></div>`;
-  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
-  $('match').innerHTML = MATCH[f];
+const show = f => { filter=f;
   cur = f==='All'?P:P.filter(p=>p.d.includes(f));
-  fit();
-  try{localStorage.setItem('ba-filter',f)}catch(e){}
-};
+  $('grid').innerHTML = cur.map(card).join('') + `<div class="fill"><b>Want to see the code or a dashboard?</b><span>Repositories, test runs and outputs are available on request.</span><a href="#contact">Get in touch</a></div>`;
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  $('match').innerHTML = MATCH[f]; fit();
+  try{localStorage.setItem('ba-filter',f)}catch(e){} };
 $('filters').innerHTML = DOMAINS.map(d=>`<button type="button" data-f="${esc(d)}" aria-pressed="false">${esc(d)}</button>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f)});
 let start='All';try{const s=localStorage.getItem('ba-filter');if(DOMAINS.includes(s))start=s}catch(e){}
 show(start);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Project:p.t,Result:p.k+' '+p.ks,Question:p.q,Detail:p.r,Tools:p.s,Data:p.e}))));
 
-const steps=[['1997',0,191322,'t'],['Volume',191322,353822],['Price',353822,418794],['Mix',418794,418172,'n'],['New',418172,427159],['Lost',427159,422291,'n'],['1998',0,422290,'t']];
-const max=440000, sig=n=>(n>=0?'+':'−')+Math.abs(n/1000).toFixed(1)+'k';
-$('bars').innerHTML = steps.map(([l,a,b,c],n)=>{const lo=Math.min(a,b),hi=Math.max(a,b),h=Math.max((hi-lo)/max*100,1),v=c==='t'?b.toLocaleString('en'):(b-a>=0?'+':'−')+Math.abs(b-a).toLocaleString('en');return `<div class="bar ${c||''}" data-v="${esc(l+': '+v)}" style="--n:${n};--top:${hi/max*100}%"><i style="bottom:${lo/max*100}%;height:${h}%"></i></div>`}).join('');
-const play = () => { const b=$('bars'); b.classList.remove('go'); void b.offsetWidth; requestAnimationFrame(()=>b.classList.add('go')); };
-document.querySelector('.chart').addEventListener('click', play);
+/* ---------- command palette ---------- */
+const SECTIONS=[['Play the Tetris portfolio','#play','Game'],['Case studies','#work','Section'],['About and skills','#about','Section'],['Experience','#cv','Section'],['Contact','#contact','Section']];
+let items=[], sel=0;
+const listQ = () => { const q=$('q').value.trim().toLowerCase();
+  const all=[...SECTIONS.map(([t,h,k])=>({t,k,go:()=>{ if(h==='#play') game.start(); location.hash=h; }})),
+    ...P.map(p=>({t:p.t,k:p.k+' · '+p.d[0],txt:(p.t+' '+p.d.join(' ')+' '+p.s+' '+p.q).toLowerCase(),go:()=>openCase(p.repo)}))];
+  items = q? all.filter(i=>(i.txt||i.t.toLowerCase()).includes(q)) : all; sel=0; drawQ(); };
+const drawQ = () => { $('ql').innerHTML = items.length? items.map((i,n)=>`<li role="option" data-n="${n}" aria-selected="${n===sel}">${esc(i.t)}<span>${esc(i.k)}</span></li>`).join('') : '<li>No match. Try “risk”, “SQL” or “trade”.</li>';
+  $('ql').querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'}); };
+const openCmd = () => { $('cmd').classList.add('on'); $('q').value=''; listQ(); $('q').focus(); };
+const closeCmd = () => $('cmd').classList.remove('on');
+const runQ = n => { const i=items[n]; if(!i) return; closeCmd(); i.go(); };
+$('kopen').addEventListener('click',openCmd);
+$('q').addEventListener('input',listQ);
+$('q').addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,items.length-1);drawQ()} if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);drawQ()} if(e.key==='Enter'){e.preventDefault();runQ(sel)} });
+$('ql').addEventListener('click',e=>{const l=e.target.closest('li[data-n]');if(l)runQ(+l.dataset.n)});
+$('cmd').addEventListener('click',e=>{ if(e.target.id==='cmd') closeCmd(); });
+
+/* ---------- copy email ---------- */
+$('copy').addEventListener('click',async()=>{ try{await navigator.clipboard.writeText('bilzzsatti@gmail.com');$('copys').textContent='Copied to clipboard'}catch(e){$('copys').textContent='bilzzsatti@gmail.com'} setTimeout(()=>$('copys').textContent='bilzzsatti@gmail.com · click to copy',2500); });
+
+/* ---------- Tetris ---------- */
+const COLS=10, ROWS=18;
+const KINDS = {
+ I:{m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],c:'#00a86b',n:'Python'},
+ O:{m:[[1,1],[1,1]],c:'#0a0a0a',n:'SQL'},
+ T:{m:[[0,1,0],[1,1,1],[0,0,0]],c:'#ff8fab',n:'Excel'},
+ S:{m:[[0,1,1],[1,1,0],[0,0,0]],c:'#7ee0b5',n:'Power BI'},
+ Z:{m:[[1,1,0],[0,1,1],[0,0,0]],c:'#ffd6e0',n:'Econometrics'},
+ J:{m:[[1,0,0],[1,1,1],[0,0,0]],c:'#1f5a40',n:'Risk analysis'},
+ L:{m:[[0,0,1],[1,1,1],[0,0,0]],c:'#ffffff',n:'Trade data'}};
+const rot = m => m[0].map((_,i)=>m.map(r=>r[i]).reverse());
+const cvs=$('brd'), ctx=cvs.getContext('2d'), nc=$('nextc'), nctx=nc.getContext('2d');
+let board, piece, nextK, bag=[], score=0, lines=0, mode='demo', alive=true, paused=false, visible=true, cell=24, plan=null, unlocked=0, last=0, acc=0, aiAcc=0, flash=[], flashT=0;
+const empty = () => Array.from({length:ROWS},()=>Array(COLS).fill(null));
+const draw7 = () => { if(!bag.length) bag=Object.keys(KINDS).sort(()=>Math.random()-.5); return bag.pop(); };
+const collide = (m,x,y,b=board) => m.some((r,i)=>r.some((v,j)=>v&&(x+j<0||x+j>=COLS||y+i>=ROWS||(y+i>=0&&b[y+i][x+j]))));
+const spawn = () => { const k=nextK||draw7(); nextK=draw7(); const m=KINDS[k].m.map(r=>r.slice());
+  piece={k,m,x:Math.floor((COLS-m[0].length)/2),y:-1};
+  if(collide(piece.m,piece.x,piece.y)) { if(mode==='demo'){ reset(); return; } end(); return; }
+  plan = mode==='demo'? think() : null; drawNext(); };
+const reset = () => { board=empty(); score=0; lines=0; alive=true; nextK=null; bag=[]; spawn(); hud(); };
+const end = () => { alive=false; $('ovp').textContent=`Score ${score} · ${lines} lines · ${Math.min(unlocked,14)} of 14 case studies unlocked`; $('over').classList.add('on'); $('again').focus(); };
+const merge = (m,x,y,k,b=board) => m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&y+i>=0) b[y+i][x+j]=k; }));
+const clearRows = (b=board) => { let n=0; for(let y=ROWS-1;y>=0;y--){ if(b[y].every(Boolean)){ b.splice(y,1); b.unshift(Array(COLS).fill(null)); n++; y++; } } return n; };
+const fullRows = () => board.map((r,y)=>r.every(Boolean)?y:-1).filter(y=>y>=0);
+const lock = () => {
+  merge(piece.m,piece.x,piece.y,piece.k);
+  if(piece.y<0 && mode!=='demo'){ end(); return; }
+  const full=fullRows();
+  if(full.length){ flash=full; flashT=reduce?0:220; }
+  const n=clearRows();
+  if(n){ lines+=n; score+=[0,100,300,500,800][n]; for(let i=0;i<n;i++) unlock(); }
+  else score+=4;
+  hud(); spawn(); };
+const unlock = () => { const p=P[unlocked%P.length]; unlocked++; got.add(p.repo);
+  $('it').textContent=p.t; $('ik').textContent=p.k; $('iks').textContent=p.ks; const o=$('iopen'); o.hidden=false; o.dataset.r=p.repo;
+  const ins=$('ins'); ins.classList.remove('pop'); void ins.offsetWidth; ins.classList.add('pop');
+  $('grid').querySelector(`[data-r="${p.repo}"]`)?.closest('.card')?.classList.add('got'); hud(); };
+$('iopen').addEventListener('click',()=>openCase($('iopen').dataset.r));
+const hud = () => { $('score').textContent=score; $('lines').textContent=lines; const u=Math.min(unlocked,14);
+  $('unl').textContent=`${u} / 14`; $('meter').style.width=(u/14*100)+'%'; };
+
+/* simple AI for demo mode: holes, height, bumpiness, lines */
+const think = () => { let best=null; let m=piece.m;
+  for(let r=0;r<4;r++){ for(let x=-2;x<COLS;x++){ if(collide(m,x,0)) continue; let y=0; while(!collide(m,x,y+1)) y++;
+      const b=board.map(row=>row.slice()); merge(m,x,y,'x',b); const cl=clearRows(b);
+      const h=[...Array(COLS).keys()].map(c=>{ for(let yy=0;yy<ROWS;yy++) if(b[yy][c]) return ROWS-yy; return 0; });
+      let holes=0; for(let c=0;c<COLS;c++){ let seen=false; for(let yy=0;yy<ROWS;yy++){ if(b[yy][c]) seen=true; else if(seen) holes++; } }
+      const agg=h.reduce((a,v)=>a+v,0), bump=h.slice(1).reduce((a,v,i)=>a+Math.abs(v-h[i]),0);
+      const s=-0.51*agg+0.76*cl-0.36*holes-0.18*bump+Math.random()*0.05;
+      if(!best||s>best.s) best={s,r,x}; }
+    m=rot(m); }
+  return best; };
+
+const move = (dx,dy) => { if(!collide(piece.m,piece.x+dx,piece.y+dy)){ piece.x+=dx; piece.y+=dy; return true; } return false; };
+const turn = () => { const m=rot(piece.m); for(const k of [0,-1,1,-2,2]) if(!collide(m,piece.x+k,piece.y)){ piece.m=m; piece.x+=k; return true; } return false; };
+const hard = () => { let n=0; while(move(0,1)) n++; score+=n*2; lock(); };
+const ghostY = () => { let y=piece.y; while(!collide(piece.m,piece.x,y+1)) y++; return y; };
+
+const sq = (c,x,y,s,fill,ghost) => { c.fillStyle=ghost?'transparent':fill; if(!ghost) c.fillRect(x*s,y*s,s,s); c.lineWidth=2; c.strokeStyle='#0a0a0a'; if(ghost) c.setLineDash([4,3]); c.strokeRect(x*s+1,y*s+1,s-2,s-2); c.setLineDash([]); };
+const paint = () => { ctx.clearRect(0,0,cvs.width,cvs.height); ctx.fillStyle='#fff'; ctx.fillRect(0,0,cvs.width,cvs.height);
+  ctx.strokeStyle='rgba(10,10,10,.06)'; ctx.lineWidth=1;
+  for(let x=1;x<COLS;x++){ctx.beginPath();ctx.moveTo(x*cell+.5,0);ctx.lineTo(x*cell+.5,ROWS*cell);ctx.stroke()}
+  for(let y=1;y<ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*cell+.5);ctx.lineTo(COLS*cell,y*cell+.5);ctx.stroke()}
+  board.forEach((r,y)=>r.forEach((k,x)=>{ if(k) sq(ctx,x,y,cell,KINDS[k].c); }));
+  if(piece&&alive){ if(mode==='user'){ const gy=ghostY(); piece.m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&gy+i>=0) sq(ctx,piece.x+j,gy+i,cell,null,true); })); }
+    piece.m.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&piece.y+i>=0) sq(ctx,piece.x+j,piece.y+i,cell,KINDS[piece.k].c); })); }
+  if(flashT>0){ ctx.fillStyle='rgba(0,168,107,.55)'; flash.forEach(y=>ctx.fillRect(0,y*cell,COLS*cell,cell)); }
+  ctx.font=`800 ${Math.max(11,cell*.42)}px "Schibsted Grotesk",sans-serif`; ctx.fillStyle='rgba(10,10,10,.5)'; ctx.textAlign='center';
+  if(mode==='demo') ctx.fillText('DEMO · press Play', COLS*cell/2, cell*1.1); };
+const drawNext = () => { const k=nextK, m=KINDS[k].m, s=18; nctx.clearRect(0,0,nc.width,nc.height);
+  const rows=m.filter(r=>r.some(Boolean)); const w=Math.max(...rows.map(r=>r.lastIndexOf(1)+1));
+  rows.forEach((r,i)=>r.forEach((v,j)=>{ if(v) sq(nctx,j+(4-w)/2,i,s,KINDS[k].c); })); $('nextn').textContent=KINDS[k].n; };
+
+const size = () => { const w=$('well'); const avail=w.clientWidth, h=Math.max(300,Math.min(560,innerWidth<980?innerHeight*0.58:(w.clientHeight||460)));
+  cell=Math.max(16,Math.floor(Math.min(avail/COLS,h/ROWS))); const dpr=devicePixelRatio||1;
+  cvs.width=COLS*cell*dpr; cvs.height=ROWS*cell*dpr; cvs.style.width=COLS*cell+'px'; cvs.style.height=ROWS*cell+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+  nc.width=80*dpr; nc.height=40*dpr; nc.style.width='80px'; nc.style.height='40px'; nctx.setTransform(dpr,0,0,dpr,0,0); if(nextK) drawNext(); if(board) paint(); };
+const wro = new ResizeObserver(size); wro.observe($('well'));
+
+const speed = () => mode==='demo'?420:Math.max(90,650-Math.floor(lines/5)*60);
+const loop = t => { const dt=Math.min(100,t-(last||t)); last=t;
+  if(alive && !paused && visible && !document.hidden){
+    if(flashT>0) flashT-=dt;
+    if(mode==='demo' && plan){ aiAcc+=dt; if(aiAcc>70){ aiAcc=0;
+        if(plan.r>0){ turn(); plan.r--; } else if(piece.x<plan.x){ if(!move(1,0)) plan.x=piece.x; } else if(piece.x>plan.x){ if(!move(-1,0)) plan.x=piece.x; } else { if(!move(0,1)) lock(); } } }
+    else { acc+=dt; if(acc>speed()){ acc=0; if(!move(0,1)) lock(); } }
+    paint(); }
+  requestAnimationFrame(loop); };
+
+const game = {
+  start(){ mode='user'; $('game').classList.add('playing'); $('over').classList.remove('on'); reset(); $('playb').textContent='↻ Restart game'; cvs.focus({preventScroll:true}); $(innerWidth<980?'game':'play').scrollIntoView({block:'start'}); },
+  stop(){ mode='demo'; $('game').classList.remove('playing'); $('over').classList.remove('on'); $('playb').textContent='▶ Play the portfolio'; reset(); },
+  pause(v){ paused=v; } };
+$('playb').addEventListener('click',()=>game.start());
+$('again').addEventListener('click',()=>game.start());
+const act = a => { if(mode!=='user'||!alive||paused) return; ({l:()=>move(-1,0),R:()=>move(1,0),r:turn,d:()=>{ if(move(0,1)) score+=1; else lock(); },h:hard})[a](); paint(); };
+document.querySelector('.pad').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(b){ e.preventDefault(); act(b.dataset.a); } });
+
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); $('cmd').classList.contains('on')?closeCmd():openCmd(); return; }
+  if($('cmd').classList.contains('on')){ if(e.key==='Escape') closeCmd(); return; }
+  if($('pane').classList.contains('on')){ if(e.key==='Escape') closeCase(); if(e.key==='ArrowRight') $('pn').click(); if(e.key==='ArrowLeft') $('pp').click(); return; }
+  if(mode!=='user'||!visible) return;
+  const map={ArrowLeft:'l',ArrowRight:'R',ArrowUp:'r',ArrowDown:'d',' ':'h'};
+  if(e.key==='Escape'){ game.stop(); return; }
+  if(e.key==='p'||e.key==='P'){ paused=!paused; return; }
+  if(map[e.key]){ e.preventDefault(); act(map[e.key]); } });
+
+new IntersectionObserver(es=>{ visible=es[0].isIntersecting; },{threshold:.15}).observe($('game'));
+size(); reset(); if(reduce){ paint(); } requestAnimationFrame(loop);
+
+/* ---------- headline, counters, reveal, nav ---------- */
 const words=['procurement','trade','risk','pricing','supply chain','reporting'];let wi=0;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce) setInterval(()=>{wi=(wi+1)%words.length;const r=$('rot');r.textContent=words[wi];r.style.animation='none';void r.offsetWidth;r.style.animation='';},2400);
-// count-up and reveal
-const counters=[...document.querySelectorAll('[data-to]')];
-const io = new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting) return; io.unobserve(e.target); const el=e.target;
-  if(el.dataset.to){const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce){el.textContent=pre+to+suf;return}
-    const t0=performance.now();const step=t=>{const k=Math.min((t-t0)/900,1);el.textContent=pre+Math.round(to*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
-  else if(el.id==='bars') play(); else el.classList.add('in');
-}),{threshold:.12});
-counters.forEach(c=>io.observe(c)); io.observe($('bars'));
-document.querySelectorAll('.rv').forEach(x=>io.observe(x));
-$('keys').innerHTML = steps.map(([l,a,b,c])=>`<div><b>${c==='t'?Math.round(b/1000)+'k':sig(b-a)}</b><span>${esc(l)}</span></div>`).join('');
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); const el=e.target;
+  if(el.dataset.to){ const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||''; if(reduce){el.textContent=pre+to+suf;return}
+    const t0=performance.now(); const step=t=>{const k=Math.min((t-t0)/900,1);el.textContent=pre+Math.round(to*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(step)}; requestAnimationFrame(step); }
+  else el.classList.add('in'); }),{threshold:.1});
+document.querySelectorAll('[data-to],.rv').forEach(x=>io.observe(x));
+const links=[...document.querySelectorAll('.bar nav a')];
+const ids=['play','work','about','cv','contact'];
+const spy = () => { const h=document.documentElement; $('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+  let curId='play'; ids.forEach(id=>{ if($(id).getBoundingClientRect().top < innerHeight*0.4) curId=id; });
+  if(h.scrollTop+h.clientHeight>=h.scrollHeight-4) curId='contact';
+  links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+curId)); };
+addEventListener('scroll',spy,{passive:true}); spy();
+if(/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#kopen kbd').textContent='⌘ K';
 }
 </script>
 </body>
