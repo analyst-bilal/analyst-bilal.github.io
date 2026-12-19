@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilal Ahmed | Business and data analyst</title>
+<meta name="claude:search" content="Compact personal portfolio website of a business and data analyst. Visitors filter fourteen case studies, open a full panel for each case, see matching skills for a chosen role, and read experience, education, skills and contact in one ruled grid. Styled like a medicine box label: black rules, white, emerald green and pale pink blocks. Also a CV site, résumé page or analytics portfolio.">
+<meta name="description" content="Bilal Ahmed, business and data analyst in France. Python, SQL, Excel and Power BI case studies in procurement, trade, risk, pricing and supply chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eaf5ef);--soft:light-dark(#4d5551,#9fb5aa);--rule:light-dark(#0a0a0a,#1f5a40);--em:#00a86b;--pk:#ffd6e0;--on:#0a0a0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.box{max-width:1240px;margin:clamp(12px,3vw,32px) auto;border:2px solid var(--rule);background:var(--rule);display:grid;gap:2px}
+.box>*{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+.em{background:var(--em)!important;color:var(--on)}.pk{background:var(--pk)!important;color:var(--on)}.bk{background:var(--on)!important;color:#fff}
+.lab{font-size:13px;font-weight:700;margin:0 0 10px;opacity:.75}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<main class="box" id="top">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.top b{font-size:20px;font-weight:800;margin-right:auto}
+.top a{text-decoration:none;font-weight:600;padding:8px 0}
+.top a:hover{text-decoration:underline}
+.top .pill{background:var(--em);color:var(--on);padding:6px 12px;font-weight:700;font-size:13px}
+</style>
+<div class="top">
+  <b>Bilal Ahmed</b>
+  <a href="#work">Work</a><a href="#cv">Experience</a><a href="#contact">Contact</a>
+  <span class="pill">Internship from Mar/Apr 2027 · M2 work-study 2027–28</span>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;padding:0!important;background:var(--rule)!important}
+.hero>*{padding:clamp(18px,3vw,36px)}
+.hero h1{font-size:clamp(34px,4.6vw,56px);max-width:15ch}
+.rot{display:inline-block;background:var(--on);color:var(--em);padding:0 .14em;animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.hero p{font-size:17px;max-width:54ch;margin:16px 0 0}
+.chart{display:flex;flex-direction:column;gap:10px}
+.bars{flex:1;min-height:220px;display:flex;align-items:flex-end;gap:6px;border-bottom:2px solid var(--on)}
+.bar{position:relative;flex:1;height:100%}
+.bar i{position:absolute;left:0;right:0;background:var(--em);transform-origin:bottom;transform:scaleY(var(--s,0));transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--n)*.18s)}
+.bars.go .bar i{--s:1}
+.bar:hover i{filter:brightness(1.15)}
+.bar[data-v]:hover::after{content:attr(data-v);position:absolute;left:50%;bottom:calc(var(--top) + 8px);transform:translateX(-50%);background:var(--on);color:#fff;font-size:13px;font-weight:700;padding:4px 8px;white-space:nowrap;z-index:2}
+.chart{cursor:pointer}
+.bar.t i{background:var(--on)}
+.bar.n i{background:repeating-linear-gradient(135deg,var(--on) 0 3px,transparent 3px 7px)}
+.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.2;text-align:center}
+.keys b{display:block;font-weight:700}
+.chart small{font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+@media(max-width:480px){.keys{grid-template-columns:repeat(4,minmax(0,1fr));text-align:left;row-gap:8px}}
+</style>
+<div class="hero">
+  <div class="em">
+    <p class="lab">Business &amp; data analyst · France</p>
+    <h1>Reconciled numbers for <span class="rot" id="rot">procurement</span> decisions.</h1>
+    <p>Four years of reporting and risk analysis at a national reinsurer, now in an applied-economics master's. Python, SQL, Excel and Power BI.</p>
+  </div>
+  <div class="pk chart" role="img" aria-label="Revenue bridge from 191,322 to 422,290: volume plus 162,500, price plus 64,972, mix minus 622, new plus 8,987, lost minus 4,868.">
+    <p class="lab" style="margin:0">Revenue bridge, Jan–Apr 1997 → 1998</p>
+    <div class="bars" id="bars"></div>
+    <div class="keys" id="keys"></div>
+    <small>From the commercial review below (Microsoft's fictional Northwind sample). Closes to the cent.</small>
+  </div>
+</div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0!important;background:var(--rule)!important}
+.stats div{background:var(--bg);padding:16px clamp(16px,2vw,24px)}
+.stats strong{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1}
+.stats span{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="stats">
+  <div><strong data-to="4" data-suf="+ yrs">4+ yrs</strong><span>Reporting and risk analysis, Pakistan Reinsurance</span></div>
+  <div><strong data-to="40" data-pre="−" data-suf="%">−40%</strong><span>Reported cut in report preparation time</span></div>
+  <div><strong data-to="14">14</strong><span>Tested case studies with documented sources</span></div>
+  <div><strong>EN · FR</strong><span>IELTS 7 · French A1, working towards A2</span></div>
+</div>
+
+<style>
+#work .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#work h2{font-size:clamp(26px,3vw,34px)}
+.f{display:flex;flex-wrap:wrap;gap:6px}
+.f button{font:600 13px "Schibsted Grotesk",sans-serif;min-height:36px;padding:0 12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.f button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.card{background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.lead{background:var(--pk);color:var(--on)}
+.card h3{font-size:18px}
+.card .d{font-size:12px;font-weight:700;color:var(--soft)}
+.card.lead .d{color:#4d5551}
+.card .k{font-size:30px;font-weight:800;line-height:1;color:var(--em)}
+.card.lead .k{color:var(--on)}
+.card .ks{font-size:13px;margin:0}
+.card{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--em);position:relative;z-index:1}
+.card.lead:hover{box-shadow:6px 6px 0 var(--on)}
+.open{margin-top:auto;align-self:flex-start;font:700 14px "Schibsted Grotesk",sans-serif;min-height:40px;padding:0 14px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.card:hover .open{background:var(--on);color:#fff;border-color:var(--on)}
+.pane{position:fixed;inset:0;z-index:20;background:rgba(4,20,13,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.pane.on{display:flex}
+.sheet{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border:2px solid var(--on);background:var(--bg);color:var(--ink);display:grid;gap:2px;background:var(--rule);animation:up .3s ease both}
+.sheet>*{background:var(--bg);padding:20px 24px}
+.sheet .sh{background:var(--pk);color:var(--on);display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sheet h3{font-size:clamp(24px,3vw,32px)}
+.sheet .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;color:var(--em)}
+.sheet .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:0;background:var(--rule)}
+.sheet .row>div{background:var(--bg);padding:16px 24px}
+.sheet .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+@media(max-width:560px){.sheet .nav>a{order:3;width:100%;text-align:center}}
+.sheet button{font:700 14px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.sheet .x{border-color:var(--on);color:var(--on);min-width:44px;padding:0}
+@media(max-width:560px){.sheet .row{grid-template-columns:1fr}}
+.card.lead .m{color:#4d5551}
+.fill{background:var(--em);color:var(--on);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fill b{font-size:18px}.fill a{font-weight:700}
+.match{margin:-4px 0 14px;font-size:15px}.match b{background:var(--pk);color:var(--on);padding:1px 6px}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+</style>
+<section id="work">
+  <div class="head"><h2>Case studies</h2><div><p class="lab" style="margin:0 0 6px">I'm hiring for…</p><div class="f" id="filters" role="group" aria-label="Filter case studies by role"></div></div></div>
+  <p class="match" id="match" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Personal projects built with AI assistance, on public, sample or synthetic data as labelled; results are project analyses, not employment outcomes. Pink cards are the lead studies.</p>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;padding:0!important;background:var(--rule)!important}
+.cv>div{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
+.cv h2{font-size:24px;margin-bottom:12px}
+.job{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.job .w{font-size:13px;font-weight:600;color:var(--soft)}
+.job h3{font-size:16px}
+.job p{margin:2px 0 0;font-size:14px}
+.job .o{font-weight:600}
+.edu div{padding:10px 0;border-top:1px solid var(--rule)}
+.edu h3{font-size:16px}.edu p{margin:2px 0 0;font-size:14px}
+@media(max-width:820px){.cv{grid-template-columns:1fr}}
+@media(max-width:420px){.job{grid-template-columns:1fr;gap:2px}}
+</style>
+<div class="cv rv" id="cv">
+  <div><h2>Experience</h2><div id="jobs"></div></div>
+  <div class="edu"><h2>Education</h2>
+    <div><h3>Master BDEEM, applied economics</h3><p>Université Marie et Louis Pasteur · in progress</p><p>Econometrics, applied economics, auctions and procurement.</p></div>
+    <div><h3>Bachelor of Business Administration</h3><p>Sukkur IBA University · 2017–2021</p><p>Business statistics, research methods, econometrics. Sindh Endowment Scholarship.</p></div>
+    <p class="lab" style="margin:16px 0 4px">En bref</p>
+    <p lang="fr" style="margin:0;font-size:14px">Analyste business et données, quatre ans en reporting et analyse des risques en réassurance. Stage recherché à partir de mars/avril 2027, puis alternance en M2.</p>
+  </div>
+</div>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:0!important;background:var(--rule)!important}
+.sk>div{background:var(--bg);padding:clamp(16px,2.2vw,24px)}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{font-size:14px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--rule) 25%,transparent)}
+.sk li span{color:var(--soft)}
+@media(max-width:820px){.sk{grid-template-columns:1fr}}
+</style>
+<div class="sk rv">
+  <div><p class="lab">Tools and methods</p><ul id="tools"></ul></div>
+  <div><p class="lab">Certifications</p><ul id="certs"></ul></div>
+  <div><p class="lab">Languages and honours</p><ul id="langs"></ul></div>
+</div>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:2px;padding:0!important;background:var(--rule)!important}
+.ct>*{padding:clamp(16px,2.2vw,24px)}
+.ct h2{font-size:clamp(22px,2.6vw,30px)}
+.ct p{margin:8px 0 0;font-size:14px}
+.ct a{display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;font-weight:800;font-size:18px;background:var(--bg)}
+.ct a small{font-weight:400;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.ct a:hover{background:var(--pk);color:var(--on)}
+.ct a:hover small{color:var(--on)}
+@media(max-width:820px){.ct{grid-template-columns:1fr}}
+</style>
+<div class="ct rv" id="contact">
+  <div class="bk"><h2>Hiring an analyst for 2027?</h2><p>Internship from March/April 2027 and M2 work-study 2027–2028: BI, economic or market analysis, procurement, supply chain or risk. Based in France.</p></div>
+  <a href="mailto:bilzzsatti@gmail.com">Email<small>bilzzsatti@gmail.com</small></a>
+  <a href="https://www.linkedin.com/in/bilal-ahmed-171939149" target="_blank" rel="noopener">LinkedIn<small>in/bilal-ahmed-171939149</small></a>
+  <a href="https://github.com/analyst-bilal" target="_blank" rel="noopener">GitHub<small>analyst-bilal</small></a>
+</div>
+<p style="margin:0;font-size:13px;color:var(--soft)">© 2026 Bilal Ahmed · Projects built with AI assistance and checked by automated tests.</p>
+
+</main>
+<div class="pane" id="pane" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const GH = 'https://github.com/analyst-bilal/';
+// Repositories listed here show a "View code" link. Add a name once its repository is public.
+const PUBLIC = [];
+const DOMAINS = ['All','BI & reporting','Procurement & trade','Economics','Risk & insurance','Supply chain','Product analytics'];
+
+const P = [
+ {repo:'tenderlens-france',t:'TenderLens France',lead:1,d:['Procurement & trade','BI & reporting'],
+  k:'25.1%',ks:'of 188,619 French procurement awards with an offer count had a single bid',
+  q:'Which public buying categories deserve a closer look for limited competition?',
+  r:'219,072 award keys from the 2025 DECP release, 14,603 buyers and 56,791 suppliers, with coverage shown beside every rate. Release reconciled; Power BI build kit prepared.',
+  s:'Python · SQLite · Power BI',e:'Public data (DECP)'},
+ {repo:'tradebridge-france-pakistan',t:'TradeBridge France–Pakistan',lead:1,d:['Procurement & trade','Economics'],
+  k:'368',ks:'HS6 products in the baseline screen (522 broad, 196 strict)',
+  q:'Which products justify buyer interviews and landed-cost research?',
+  r:'CEPII BACI trade 2017–2024 screened on revealed comparative advantage, market penetration and sourcing concentration. France ran a $1.03bn deficit with Pakistan in 2024.',
+  s:'Python',e:'Public data (CEPII BACI)'},
+ {repo:'inventory-replenishment-review',t:'Inventory replenishment review',lead:1,d:['Supply chain','BI & reporting'],
+  k:'48 of 69',ks:'active products below their reorder point, holding 73% of revenue',
+  q:'What should be reordered now, and are reorder levels set too low?',
+  r:'ABC-XYZ classes, safety stock and reorder points at 95% service, in an Excel workbook with live formulas that matched Python with 0 mismatches. Holds across a sensitivity grid.',
+  s:'Excel · SQL · Python',e:'Northwind sample (fictional)'},
+ {repo:'reserving-backtest-cas',t:'Claims reserving and backtest',lead:1,d:['Risk & insurance'],
+  k:'$25.2bn',ks:'outstanding claims across six US lines at end-1997, with Mack errors',
+  q:'How much is still owed on past claims, and would the method have worked?',
+  r:'Chain-ladder, Mack and Bornhuetter-Ferguson on CAS Schedule P triangles. Reproduces the published RAA benchmark; a two-year backtest was within ±10% for four of six lines.',
+  s:'Python · actuarial methods',e:'Public data (CAS)'},
+ {repo:'northwind-commercial-review',t:'Commercial performance review',d:['BI & reporting'],
+  k:'+120.7%',ks:'revenue growth split into volume, price, mix, new and lost products',
+  q:'Why did revenue move, and which customers does it depend on?',
+  r:'SQL views with integrity checks first. Volume explains +162,500 of +230,968; the top 10 of 89 customers hold 45% of revenue.',
+  s:'SQL · SQLite · Python',e:'Northwind sample (fictional)'},
+ {repo:'inputcost-risk-monitor',t:'Input cost risk monitor',d:['Procurement & trade','Risk & insurance'],
+  k:'€351,841',ks:'95% budget-at-risk on a €1m quarterly energy-linked spend',
+  q:'How far have input costs moved, and what should next quarter hold in reserve?',
+  r:'EUR index from Brent, gas and EUR/USD with exact attribution: Brent +32.4 points, gas −9.5. Volatility is twice its long-run median.',
+  s:'Python · time series',e:'Public data (EIA, Fed)'},
+ {repo:'export-market-risk-scorecard',t:'Export market scorecard',d:['Procurement & trade','Economics'],
+  k:'100%',ks:'of 5,000 weightings keep Germany in the top five of 32 markets',
+  q:'Which export markets should a French firm shortlist, and how robust is the ranking?',
+  r:'Size, growth, price stability and currency risk with winsorised scaling. Shows which ranks are solid and which, like China at 53%, need a product-level case.',
+  s:'Python',e:'Public data (World Bank)'},
+ {repo:'inflation-forecast-benchmark',t:'Inflation forecast benchmark',d:['Economics'],
+  k:'0.30 vs 0.45',ks:'1-month RMSE, AR(3) against a random walk (p < 0.01)',
+  q:'Which simple forecast should a pricing team use, and how good is it?',
+  r:'Rolling-origin evaluation 2000–2026, no look-ahead, Diebold-Mariano tests. The edge fades at 12 months and vanished in the 2020–23 surge.',
+  s:'Python · econometrics',e:'Public data (BLS)'},
+ {repo:'decarbonisation-drivers-eu',t:'Decarbonisation drivers',d:['Economics'],
+  k:'−24.0%',ks:'France\u2019s CO\u2082 1995–2022, split exactly into four drivers',
+  q:'Did emissions fall through slower growth, less energy per euro, or cleaner energy?',
+  r:'LMDI Kaya decomposition for 30 European countries. In France, lower energy intensity (−221.9 Mt) outweighed growth in GDP per person (+99.6 Mt).',
+  s:'Python',e:'Public data (OWID)'},
+ {repo:'geomarket-france',t:'GeoMarket France',d:['Economics'],
+  k:'58',ks:'Lyon metropolitan communes screened, 1.44 million residents',
+  q:'Where should a bakery test prepaid grocery pickup before signing a lease?',
+  r:'Territorial screening on population and 679,303 weighted salaried jobs, Lambert-93 distances, boundary flags and explicit exclusions.',
+  s:'Python · GIS',e:'Public data (INSEE)'},
+ {repo:'europulse-intelligence',t:'EuroPulse Intelligence',d:['Economics'],
+  k:'54',ks:'HICP values, nine series by six months, tracked by vintage',
+  q:'Does a pricing team need to react to new inflation data, or to a revision?',
+  r:'Separates revisions from month-to-month changes, keeps every vintage and source hash, and keeps the last good snapshot when a download fails.',
+  s:'Python',e:'Public data (Eurostat)'},
+ {repo:'econwarehouse',t:'EconWarehouse',d:['BI & reporting'],
+  k:'0',ks:'prior report values changed when a failed refresh rolls back',
+  q:'How do you refresh a reporting model without losing the last valid report?',
+  r:'SQLite model with marts at their own grain, business SQL with joins and window functions, and reconciliation checks.',
+  s:'SQL · SQLite',e:'Synthetic fixtures'},
+ {repo:'datatrust',t:'DataTrust',d:['BI & reporting'],
+  k:'4',ks:'contract violations caught in a three-row file, blocking the refresh',
+  q:'Is this input broken, or just different enough to investigate?',
+  r:'CSV contracts for keys, ranges, reference codes and nulls. Critical errors stop the release; drift raises a visible warning.',
+  s:'Python · data quality',e:'Sample files'},
+ {repo:'behaviorprice-lab',t:'BehaviorPrice Lab',d:['Product analytics'],
+  k:'7,682',ks:'visitors needed to detect a 10% → 12% lift at 80% power',
+  q:'Should the full price appear earlier in checkout?',
+  r:'Experiment design with a primary endpoint, guardrails, sample-ratio checks and a predefined decision rule. Results are simulated and labelled.',
+  s:'Python · experimentation',e:'Synthetic data'}
+];
+
+const JOBS = [
+ ['Mar 2022 – Aug 2026','Management Associate','Pakistan Reinsurance Company Limited, Karachi','Built a Risk Card monitoring system (reported +25% departmental productivity); streamlined SQL extraction from ERP and RMS (reported +15% processing efficiency); tailored premium and risk-acceptance reports (reported −40% preparation time).'],
+ ['Dec 2021 – Feb 2022','Territory Sales Manager','Shell Pakistan (Sana Distribution), Karachi','Led a sales team; tracked targets, outlet productivity and distribution KPIs.'],
+ ['Sep – Dec 2021','Marketing Executive','BeFiler Pvt Ltd, Karachi','Customer-support marketing, reporting and targeted communications.'],
+ ['Jun – Aug 2021','Marketing and Sales Intern','PepsiCo (Sukkur Beverages), Karachi','Field sales, merchandising and key-account performance.']
+];
+const TOOLS = [['Python','pipelines, unit tests, CI'],['SQL','SQLite, window functions, ERP/RMS extraction'],['Excel','live-formula models, data checks'],['Power BI','data models, dashboards'],['Econometrics','forecast evaluation, decomposition']];
+const CERTS = [['Certified in Cybersecurity (CC)','ISC2, 2024'],['Excel and Power BI data analysis','2024'],['SQL fundamentals and ETL','2023'],['Python for beginners','2023'],['Microsoft Office Specialist','2017']];
+const LANGS = [['English','IELTS Academic 7'],['French','A1 → A2'],['Urdu','native'],['Sindhi','B1–B2'],['Hult Prize organising team','Best Campus Award 2017']];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const li = a => a.map(([x,y])=>`<li>${esc(x)} <span>· ${esc(y)}</span></li>`).join('');
+$('tools').innerHTML = li(TOOLS); $('certs').innerHTML = li(CERTS); $('langs').innerHTML = li(LANGS);
+$('jobs').innerHTML = JOBS.map(([w,t,o,b])=>`<div class="job"><span class="w">${esc(w)}</span><div><h3>${esc(t)}</h3><p class="o">${esc(o)}</p><p>${esc(b)}</p></div></div>`).join('');
+
+const MATCH = {'All':'All fourteen studies. Lead studies in pink.','BI & reporting':'Relevant skills: <b>SQL</b> <b>Power BI</b> <b>Excel</b> <b>data controls</b>, plus four years of ERP/RMS reporting.','Procurement & trade':'Relevant skills: <b>spend and award analysis</b> <b>trade data</b> <b>cost attribution</b>, plus the master\'s procurement and auctions course.','Economics':'Relevant skills: <b>econometrics</b> <b>forecast evaluation</b> <b>decomposition</b> <b>public statistics</b>.','Risk & insurance':'Relevant skills: <b>reserving methods</b> <b>budget-at-risk</b> <b>risk reporting</b>, plus four years at a national reinsurer.','Supply chain':'Relevant skills: <b>ABC-XYZ</b> <b>safety stock</b> <b>Excel models</b> <b>distribution KPIs</b>.','Product analytics':'Relevant skills: <b>experiment design</b> <b>power analysis</b> <b>guardrail metrics</b>.'};
+const card = p => `<article class="card${p.lead?' lead':''}">
+  <span class="d">${esc(p.d.join(' · '))}</span><h3>${esc(p.t)}</h3>
+  <span class="k">${esc(p.k)}</span><p class="ks">${esc(p.ks)}</p>
+  <button type="button" class="open" data-r="${esc(p.repo)}">Read the case →</button></article>`;
+const fit = () => {
+  const g=$('grid'), fl=g.querySelector('.fill'); if(!fl) return;
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length, n=g.querySelectorAll('.card').length, left=cols-(n%cols);
+  fl.style.gridColumn = 'span '+(left||cols);
+};
+const ro = new ResizeObserver(fit); ro.observe($('grid'));
+let cur = P, idx = 0, back = null;
+const render = () => { const p=cur[idx];
+  $('sheet').innerHTML = `<div class="sh"><div><p class="lab">${esc(p.d.join(' · '))} · case ${idx+1} of ${cur.length}</p><h3 id="pt">${esc(p.t)}</h3></div><button type="button" class="x" id="px" aria-label="Close">✕</button></div>
+  <div><p class="lab">The question</p><p style="margin:0;font-size:18px;font-weight:600">${esc(p.q)}</p></div>
+  <div><span class="big">${esc(p.k)}</span><p style="margin:8px 0 0;font-size:16px">${esc(p.ks)}</p></div>
+  <div><p class="lab">What I did</p><p style="margin:0">${esc(p.r)}</p></div>
+  <div class="row"><div><p class="lab">Tools</p>${esc(p.s)}</div><div><p class="lab">Data</p>${esc(p.e)}</div></div>
+  <div class="nav"><button type="button" id="pp">← Previous</button>${PUBLIC.includes(p.repo)?`<a class="open" href="${GH+p.repo}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">View code</a>`:'<a href="#contact" id="pc" style="align-self:center;font-weight:700">Code on request</a>'}<button type="button" id="pn">Next →</button></div>`;
+  $('px').onclick=close; $('pp').onclick=()=>{idx=(idx-1+cur.length)%cur.length;render()}; $('pn').onclick=()=>{idx=(idx+1)%cur.length;render()};
+  const pc=$('pc'); if(pc) pc.onclick=close;
+  $('px').focus();
+};
+const openCase = r => { idx=Math.max(0,cur.findIndex(p=>p.repo===r)); back=document.activeElement; $('pane').classList.add('on'); document.body.style.overflow='hidden'; render(); };
+function close(){ $('pane').classList.remove('on'); document.body.style.overflow=''; back?.focus?.(); }
+$('pane').addEventListener('click',e=>{ if(e.target.id==='pane') close(); });
+addEventListener('keydown',e=>{ if(!$('pane').classList.contains('on')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') $('pn').click(); if(e.key==='ArrowLeft') $('pp').click(); });
+$('grid').addEventListener('click',e=>{ if(e.target.closest('.fill')) return; const c=e.target.closest('.card'); if(c) openCase(c.querySelector('.open').dataset.r); });
+const show = f => {
+  $('grid').innerHTML = (f==='All'?P:P.filter(p=>p.d.includes(f))).map(card).join('') + `<div class="fill"><b>Want to see the code or a dashboard?</b><span>Repositories, test runs and outputs are available on request.</span><a href="#contact">Get in touch</a></div>`;
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  $('match').innerHTML = MATCH[f];
+  cur = f==='All'?P:P.filter(p=>p.d.includes(f));
+  fit();
+  try{localStorage.setItem('ba-filter',f)}catch(e){}
+};
+$('filters').innerHTML = DOMAINS.map(d=>`<button type="button" data-f="${esc(d)}" aria-pressed="false">${esc(d)}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f)});
+let start='All';try{const s=localStorage.getItem('ba-filter');if(DOMAINS.includes(s))start=s}catch(e){}
+show(start);
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Project:p.t,Result:p.k+' '+p.ks,Question:p.q,Detail:p.r,Tools:p.s,Data:p.e}))));
+
+const steps=[['1997',0,191322,'t'],['Volume',191322,353822],['Price',353822,418794],['Mix',418794,418172,'n'],['New',418172,427159],['Lost',427159,422291,'n'],['1998',0,422290,'t']];
+const max=440000, sig=n=>(n>=0?'+':'−')+Math.abs(n/1000).toFixed(1)+'k';
+$('bars').innerHTML = steps.map(([l,a,b,c],n)=>{const lo=Math.min(a,b),hi=Math.max(a,b),h=Math.max((hi-lo)/max*100,1),v=c==='t'?b.toLocaleString('en'):(b-a>=0?'+':'−')+Math.abs(b-a).toLocaleString('en');return `<div class="bar ${c||''}" data-v="${esc(l+': '+v)}" style="--n:${n};--top:${hi/max*100}%"><i style="bottom:${lo/max*100}%;height:${h}%"></i></div>`}).join('');
+const play = () => { const b=$('bars'); b.classList.remove('go'); void b.offsetWidth; requestAnimationFrame(()=>b.classList.add('go')); };
+document.querySelector('.chart').addEventListener('click', play);
+const words=['procurement','trade','risk','pricing','supply chain','reporting'];let wi=0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce) setInterval(()=>{wi=(wi+1)%words.length;const r=$('rot');r.textContent=words[wi];r.style.animation='none';void r.offsetWidth;r.style.animation='';},2400);
+// count-up and reveal
+const counters=[...document.querySelectorAll('[data-to]')];
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; io.unobserve(e.target); const el=e.target;
+  if(el.dataset.to){const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce){el.textContent=pre+to+suf;return}
+    const t0=performance.now();const step=t=>{const k=Math.min((t-t0)/900,1);el.textContent=pre+Math.round(to*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+  else if(el.id==='bars') play(); else el.classList.add('in');
+}),{threshold:.12});
+counters.forEach(c=>io.observe(c)); io.observe($('bars'));
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+$('keys').innerHTML = steps.map(([l,a,b,c])=>`<div><b>${c==='t'?Math.round(b/1000)+'k':sig(b-a)}</b><span>${esc(l)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
